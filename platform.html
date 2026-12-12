@@ -10,7 +10,7 @@
     show('Login script is running. Contacting server…',false);
     try{
       var vals=Object.fromEntries(new FormData(f).entries());
-      var r=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(vals),cache:'no-store'});
+      var controller=new AbortController();var timeout=setTimeout(function(){controller.abort();},20000);var r;try{r=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(vals),cache:'no-store',signal:controller.signal});}finally{clearTimeout(timeout)}
       var d=await r.json().catch(function(){return {};});
       if(!r.ok)throw new Error(d.error||('Server returned HTTP '+r.status));
       show('Password accepted. Checking your session…',false);
@@ -18,7 +18,7 @@
       var session=await me.json().catch(function(){return {};});
       if(!me.ok||!session.user)throw new Error('Login accepted, but session was not retained. Please check browser cookies.');
       show('Sign-in successful. Opening your dashboard…',false);location.assign('/platform?login=success&v=20261213-adminfinal9');
-    }catch(err){show(err.message||'Sign-in failed. Please try again.',true);}
+    }catch(err){show(err.name==='AbortError'?'Server did not respond within 20 seconds. Please try once more; the server log will show where it stopped.':(err.message||'Sign-in failed. Please try again.'),true);}
     finally{if(b){b.disabled=false;b.textContent='SIGN IN';}}
   },true);
 })();
