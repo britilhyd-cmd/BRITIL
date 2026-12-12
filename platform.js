@@ -44,6 +44,7 @@ async function loadDashboard() {
     dashboard?.classList.remove('hidden');
     $('#welcome').textContent = 'Welcome, ' + user.name;
     $('#roleLabel').textContent = user.role.toUpperCase() + ' PORTAL';
+    $('#adminSettingsQuick')?.classList.toggle('hidden', user.role !== 'admin');
     if (user.role === 'admin') await loadAdmin();
     else if (user.role === 'vendor') await loadVendor();
     else await loadCustomer();
@@ -88,9 +89,8 @@ async function loadAdmin() {
     '</div></section><section class="card"><h3>All orders</h3>' +
     makeTable(orders, [['id','Order'], ['customer_name','Customer'], ['business_name','Vendor'], ['status','Status'], ['amount','Amount']]) +
     '</section></div>' +
-    '<section id="adminSettings" class="admin-panel hidden"><div class="card"><div class="eyebrow">ACCOUNT & ACCESS</div><h3>Settings</h3><p class="muted">Manage administrator security and open the separate BRITIL portals from here.</p><div id="adminPasswordMount"></div><div class="settings-links"><a href="/admin">Admin sign-in ↗</a><a href="/vendor">Vendor sign-in ↗</a><a href="/">Customer website ↗</a></div><p class="settings-note">Vendor access is managed through vendor approval in Overview. Portal links are kept here rather than on the main dashboard.</p></div></section>';
-  const passwordForm = $('#passwordForm');
-  if (passwordForm) $('#adminPasswordMount')?.appendChild(passwordForm);
+    '<section id="adminSettings" class="admin-panel hidden"><div class="card"><div class="eyebrow">ACCOUNT & ACCESS</div><h3>Settings</h3><p class="muted">Manage administrator security and open the separate BRITIL portals from here.</p><form id="passwordForm"><h4>Change administrator password</h4><label class="field">Current password<input name="currentPassword" type="password" required autocomplete="current-password"></label><label class="field">New password (minimum 15 characters)<input name="newPassword" type="password" minlength="15" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="15" required autocomplete="new-password"></label><button class="btn alt">CHANGE PASSWORD</button><p id="passwordMsg" class="status"></p></form><div class="settings-links"><a href="/admin">Admin sign-in ↗</a><a href="/vendor">Vendor sign-in ↗</a><a href="/">Customer website ↗</a></div><p class="settings-note">Vendor access is managed through vendor approval in Overview. Portal links are kept here rather than on the main dashboard.</p></div></section>';
+  $('#adminSettingsQuick')?.addEventListener('click', () => { const tab = $('#dashContent [data-admin-tab="settings"]'); tab?.click(); $('#adminSettings')?.scrollIntoView({behavior:'smooth',block:'start'}); });
   $('#dashContent')?.querySelectorAll('[data-admin-tab]').forEach((button) => {
     button.addEventListener('click', () => {
       const settings = button.getAttribute('data-admin-tab') === 'settings';
