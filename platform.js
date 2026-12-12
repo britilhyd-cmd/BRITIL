@@ -182,7 +182,7 @@ $('#resetForm')?.addEventListener('submit', async event => {
 $('#role')?.addEventListener('change',()=>$('#vendorFields')?.classList.toggle('hidden',$('#role').value!=='vendor'));
 $('#register')?.addEventListener('submit',async event=>{
   event.preventDefault();
-  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#registerMsg',result.message||'Application submitted.'); event.currentTarget.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; $('#vendorFields')?.classList.toggle('hidden',$$('#role')?.value!=='vendor'); }
+  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#registerMsg',result.message||'Application submitted.'); event.currentTarget.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; $('#vendorFields')?.classList.toggle('hidden',$('#role')?.value!=='vendor'); }
   catch(error){message('#registerMsg',error.message,true);}
 });
 $('#logout')?.addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST'});location.assign('/admin');}catch(error){alert(error.message);}});
