@@ -53,6 +53,62 @@ section.card{border-radius:14px;border:1px solid #eadde1;box-shadow:0 15px 45px 
  .dashboard-head{padding:18px;gap:12px}
  .dashboard-head .title{font-size:28px}
 }
+
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.metric-card{background:linear-gradient(145deg,#fff,#fff8f2);border:1px solid #ecdee1;border-radius:13px;padding:20px;min-width:0;box-shadow:0 9px 28px #45172b08}
+.metric-card>span{display:block;color:#786c77;font-size:11px;font-weight:600}
+.metric-card strong{display:block;color:#54172f;font:600 30px 'Playfair Display',serif;margin:9px 0}
+.metric-card small{color:#9a8a90;font-size:10px}
+.dashboard-columns{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.card-heading h3{margin:6px 0;color:#54172f;font:600 24px 'Playfair Display',serif}
+.count-badge{background:#f5e9ec;color:#6b2942;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:700;white-space:nowrap}
+.table-wrap{width:100%;overflow:auto;border:1px solid #eee5e7;border-radius:10px;background:#fff}
+.table{min-width:620px;border-collapse:separate;border-spacing:0}
+.table th{font-size:10px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.table td{vertical-align:middle;line-height:1.5}
+.table tbody tr:hover{background:#fffaf7}
+.table-actions{display:flex;gap:6px;min-width:160px}
+.btn.small{padding:8px 10px;font-size:9px;white-space:nowrap}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px;padding:7px;background:#fff;border:1px solid #ecdee1;border-radius:12px;width:fit-content;max-width:100%}
+.admin-nav button{border-radius:8px;padding:12px 16px;min-height:42px}
+.admin-panel>.card{padding:25px}
+.empty-state{padding:22px;text-align:center;background:#fffaf7;border:1px dashed #e6d6dc;border-radius:10px}
+.empty-state strong{color:#54172f;font-family:'Playfair Display',serif;font-size:20px}
+.empty-state p{font-size:12px}
+.status-pill{display:inline-flex;padding:6px 10px;border-radius:30px;background:#f2eee9;color:#6d5961;font-size:10px;font-weight:700;text-transform:capitalize}
+.status-active,.status-delivered,.status-ready{background:#e8f3eb;color:#286443}
+.status-pending,.status-in_progress{background:#fff2d9;color:#8b5b13}
+.status-rejected,.status-suspended,.status-cancelled{background:#f9e7e8;color:#9a3441}
+.settings-form{max-width:600px;margin-top:25px;padding-top:18px;border-top:1px solid #eee4e5}
+.settings-form h3{font:600 23px 'Playfair Display',serif;color:#54172f}
+.settings-form .btn{margin-top:8px}
+.vendor-summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 28px}
+.vendor-summary h2{font:600 29px 'Playfair Display',serif;color:#54172f;margin:8px 0}
+.vendor-summary-meta{background:#f8eef1;border:1px solid #ecdee1;border-radius:12px;padding:14px 18px;min-width:130px}
+.vendor-summary-meta span{display:block;color:#826e77;font-size:10px}
+.vendor-summary-meta strong{display:block;color:#54172f;font:600 24px 'Playfair Display',serif;margin-top:5px}
+#dashContent .card{margin:12px 0}
+#dashContent .muted{font-size:12px}
+#dashContent h3{color:#54172f}
+#dashContent select{border:1px solid #e3d5dc;border-radius:7px;padding:8px;background:#fff;color:#54172f;font-size:11px;max-width:140px}
+#dashContent .status{min-height:18px}
+@media(max-width:760px){
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .metric-card{padding:15px}
+ .metric-card strong{font-size:25px}
+ .dashboard-columns{grid-template-columns:1fr}
+ .admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;position:sticky;top:66px;z-index:4;background:#fffaf6}
+ .admin-nav button{width:100%;padding:10px 8px;font-size:10px}
+ .admin-panel>.card{padding:16px}
+ .card-heading{align-items:flex-start}
+ .card-heading h3{font-size:21px}
+ .vendor-summary{align-items:flex-start;flex-direction:column;padding:18px}
+ .vendor-summary-meta{width:100%}
+ .table{min-width:580px}
+ .table-actions{min-width:155px}
+}
+@media(max-width:360px){.metric-grid{grid-template-columns:1fr}.admin-nav{grid-template-columns:1fr 1fr}}
 </style></head><body><header class="top"><a class="brand" href="/">BrITIL<small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a><a href="https://britil-website-gcu2.onrender.com">Back to BRITIL website ↗</a></header><main class="wrap"><div class="eyebrow">BRITIL CONNECT</div><h1 class="title">One platform. Every partner. Every customer.</h1><p class="muted">Secure access for platform administrators, tailoring partners and customers.</p><section class="card" style="margin:22px 0 8px"><div class="eyebrow">CHOOSE YOUR PORTAL</div><div class="row" style="margin-top:12px"><button type="button" class="btn" data-portal="admin" aria-pressed="true">ADMIN LOGIN</button><button type="button" class="btn alt" data-portal="vendor" aria-pressed="false">VENDOR LOGIN</button></div><p class="muted" id="portalHint" style="margin-bottom:0">Admin portal selected. Sign in with your Super Admin account.</p></section><section id="forgotPanel" class="card hidden"><h2>Reset your password</h2><p class="muted">We'll email a secure reset link to the registered BRITIL Super Admin email.</p><form id="forgotForm"><label class="field">Admin email<input name="email" type="email" value="b.sriprasanth@gmail.com" required></label><button class="btn">SEND RESET LINK</button><p id="forgotMsg" class="status"></p></form><button class="btn alt" id="backToLogin">BACK TO SIGN IN</button></section><section id="resetPanel" class="card hidden"><h2>Choose a new password</h2><form id="resetForm"><label class="field">New password (minimum 15 characters)<input name="newPassword" type="password" minlength="15" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="15" required autocomplete="new-password"></label><button class="btn">RESET PASSWORD</button><p id="resetMsg" class="status"></p></form></section><section id="auth" class="grid"><form class="card" id="login"><h2>Sign in</h2><label class="field">Email<input name="email" type="email" required autocomplete="username" placeholder="b.sriprasanth@gmail.com"></label><label class="field">Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">SIGN IN</button><p id="loginMsg" class="status"></p><button type="button" class="btn alt" id="showForgot">FORGOT PASSWORD?</button></form><form class="card" id="register"><h2>Create account</h2><label class="field">Account type<select name="role" id="role"><option value="customer">Customer</option><option value="vendor">Vendor / Boutique</option></select></label><label class="field">Full name<input name="name" required></label><label class="field">Email<input name="email" type="email" required></label><label class="field">Phone<input name="phone"></label><div id="vendorFields" class="hidden"><label class="field">Business name<input name="businessName"></label><label class="field">Business type<select name="businessType"><option>Tailoring Boutique</option><option>Designer Studio</option><option>Independent Tailor</option><option>Embroidery / Alterations</option></select></label><label class="field">City<input name="city" placeholder="e.g. Hyderabad"></label><label class="field">About your business<textarea name="description"></textarea></label></div><label class="field">Password (minimum 15 characters)<input name="password" type="password" minlength="15" required autocomplete="new-password"></label><button class="btn alt">CREATE ACCOUNT</button><p id="registerMsg" class="status"></p></form></section><section id="dashboard" class="hidden"><div class="row dashboard-head"><div><div class="eyebrow" id="roleLabel"></div><h2 class="title" id="welcome"></h2></div><div class="row dashboard-actions"><button type="button" class="btn alt hidden" id="adminSettingsQuick">SETTINGS ⚙</button><button class="btn alt" id="logout">SIGN OUT</button></div></div><div id="dashContent"></div></section></main><script>(function(){var p=new URLSearchParams(location.search),a=document.getElementById("auth"),f=document.getElementById("forgotPanel"),x=document.getElementById("resetPanel");if(p.has("resetToken")){a.classList.add("hidden");f.classList.add("hidden");x.classList.remove("hidden");}else if(p.get("recover")==="1"||location.pathname.endsWith("/platform/recover")){a.classList.add("hidden");f.classList.remove("hidden");x.classList.add("hidden");}})();</script><script>
 (function(){
   var selectedPortal=location.pathname==='/vendor'?'vendor':'admin';
