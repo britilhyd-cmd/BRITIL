@@ -131,7 +131,7 @@ section.card{border-radius:14px;border:1px solid #eadde1;box-shadow:0 15px 45px 
       });
       if(portalHint)portalHint.textContent=selectedPortal==='admin'?'Super Admin access. Sign in with your administrator account.':'Vendor workspace access. Sign in with an approved vendor account or submit a partner application.';
       document.querySelector('#login h2').textContent=selectedPortal==='admin'?'Super Admin sign in':'Vendor sign in';
-      if(selectedPortal==='vendor')document.querySelector('#role').value='vendor';
+      if(selectedPortal==='vendor'){document.querySelector('#role').value='vendor';document.querySelector('#vendorFields').classList.remove('hidden');}
     });
   });
   var f=document.getElementById('login');
