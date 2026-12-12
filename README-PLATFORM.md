@@ -1,4 +1,4 @@
-# BRITIL Multi-vendor Platform
+# BRITL Multi-vendor Platform
 
 ## Modules
 - Super Admin: platform metrics, vendor approvals, user status management and all-order visibility.
@@ -14,7 +14,7 @@
 - Audit log table for admin status changes.
 
 ## Deploy
-Create a separate Render Node web service from this repository. Set DATABASE_URL to the new BRITIL Neon database connection string, SESSION_SECRET to a long random secret, BOOTSTRAP_ADMIN_EMAIL and BOOTSTRAP_ADMIN_PASSWORD. Never reuse VEI credentials or its database. The current public landing-page service remains unchanged until the new platform is tested.
+Create a separate Render Node web service from this repository. Set DATABASE_URL to the new BRITL Neon database connection string, SESSION_SECRET to a long random secret, BOOTSTRAP_ADMIN_EMAIL and BOOTSTRAP_ADMIN_PASSWORD. Never reuse VEI credentials or its database. The current public landing-page service remains unchanged until the new platform is tested.
 
 ## Initial scope
 This is a working foundation, not a payment gateway, production file-upload system, automated AI stylist, tax engine, or full booking calendar. Those integrations require separate setup and testing before accepting live customer payments or sensitive uploads.
