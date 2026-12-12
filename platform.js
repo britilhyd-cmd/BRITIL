@@ -47,11 +47,11 @@ function activateTabs(root) {
   }));
 }
 async function loadDashboard() {
-  const auth = $('#auth'), dashboard = $('#dashboard');
+  const auth = $('#auth'), dashboard = $('#dashboard'), portalChooser = $('#portalChooser');
   try {
     const { user } = await api('/auth/me');
-    if (!user) { auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); return; }
-    auth?.classList.add('hidden'); dashboard?.classList.remove('hidden');
+    if (!user) { auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden'); return; }
+    auth?.classList.add('hidden'); dashboard?.classList.remove('hidden'); portalChooser?.classList.add('hidden');
     $('#welcome').textContent = 'Welcome, ' + user.name;
     $('#roleLabel').textContent = user.role.toUpperCase() + ' WORKSPACE';
     $('#adminSettingsQuick')?.classList.toggle('hidden', user.role !== 'admin');
@@ -59,7 +59,7 @@ async function loadDashboard() {
     else if (user.role === 'vendor') await loadVendor();
     else await loadCustomer();
   } catch (error) {
-    auth?.classList.remove('hidden'); dashboard?.classList.add('hidden');
+    auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden');
     message('#loginMsg', error.message, true);
   }
 }
