@@ -44,7 +44,6 @@ async function loadDashboard() {
     dashboard?.classList.remove('hidden');
     $('#welcome').textContent = 'Welcome, ' + user.name;
     $('#roleLabel').textContent = user.role.toUpperCase() + ' PORTAL';
-    $('#passwordCard')?.classList.toggle('hidden', user.role !== 'admin');
     if (user.role === 'admin') await loadAdmin();
     else if (user.role === 'vendor') await loadVendor();
     else await loadCustomer();
@@ -75,7 +74,8 @@ async function loadAdmin() {
       '</td><td>' + escapeHtml(status) + '</td><td>' + actions + '</td></tr>';
   }).join('');
   $('#dashContent').innerHTML =
-    '<div class="grid">' +
+    '<nav class="admin-nav" aria-label="Admin sections"><button type="button" class="active" data-admin-tab="overview">OVERVIEW</button><button type="button" data-admin-tab="settings">SETTINGS</button></nav>' +
+    '<div id="adminOverview" class="admin-panel"><div class="grid">' +
     [['Customers', stats.customers], ['Vendors', stats.vendors], ['Pending approvals', stats.pending_vendors],
      ['Orders', stats.orders], ['Active orders', stats.active_orders],
      ['Paid revenue', '₹' + Number(stats.paid_revenue).toLocaleString('en-IN')]]
@@ -87,7 +87,18 @@ async function loadAdmin() {
     (users.length ? '<table class="table"><thead><tr><th>User ID</th><th>Business</th><th>Type</th><th>Contact name</th><th>Email</th><th>City</th><th>Status</th><th>Admin action</th></tr></thead><tbody>' + vendorRows + '</tbody></table>' : '<p class="muted">No vendor applications yet.</p>') +
     '</div></section><section class="card"><h3>All orders</h3>' +
     makeTable(orders, [['id','Order'], ['customer_name','Customer'], ['business_name','Vendor'], ['status','Status'], ['amount','Amount']]) +
-    '</section>';
+    '</section></div>' +
+    '<section id="adminSettings" class="admin-panel hidden"><div class="card"><div class="eyebrow">ACCOUNT & ACCESS</div><h3>Settings</h3><p class="muted">Manage administrator security and open the separate BRITIL portals from here.</p><div id="adminPasswordMount"></div><div class="settings-links"><a href="/admin">Admin sign-in ↗</a><a href="/vendor">Vendor sign-in ↗</a><a href="/">Customer website ↗</a></div><p class="settings-note">Vendor access is managed through vendor approval in Overview. Portal links are kept here rather than on the main dashboard.</p></div></section>';
+  const passwordForm = $('#passwordForm');
+  if (passwordForm) $('#adminPasswordMount')?.appendChild(passwordForm);
+  $('#dashContent')?.querySelectorAll('[data-admin-tab]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const settings = button.getAttribute('data-admin-tab') === 'settings';
+      $('#adminOverview')?.classList.toggle('hidden', settings);
+      $('#adminSettings')?.classList.toggle('hidden', !settings);
+      $('#dashContent').querySelectorAll('[data-admin-tab]').forEach((item) => item.classList.toggle('active', item === button));
+    });
+  });
   $('#adminVendors')?.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-vendor-status]');
     if (!button) return;
