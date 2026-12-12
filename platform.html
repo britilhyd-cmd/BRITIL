@@ -17,7 +17,7 @@
       var me=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
       var session=await me.json().catch(function(){return {};});
       if(!me.ok||!session.user)throw new Error('Login accepted, but session was not retained. Please check browser cookies.');
-      show('Sign-in successful. Opening your dashboard…',false);location.assign('/platform?login=success&v=20261213-adminfinal9');
+      show('Sign-in successful. Opening your dashboard…',false);location.assign('/platform');
     }catch(err){show(err.name==='AbortError'?'Server did not respond within 20 seconds. Please try once more; the server log will show where it stopped.':(err.message||'Sign-in failed. Please try again.'),true);}
     finally{if(b){b.disabled=false;b.textContent='SIGN IN';}}
   },true);
