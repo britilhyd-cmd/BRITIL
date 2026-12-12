@@ -62,6 +62,18 @@ async function loadAdmin() {
   const stats = await api('/admin/overview');
   const users = await api('/admin/users?role=vendor');
   const orders = await api('/admin/orders');
+  const vendorRows = users.map((user) => {
+    const status = String(user.status || '').toLowerCase();
+    const actions = status === 'pending'
+      ? '<button class="btn" data-vendor-status="active" data-user-id="' + encodeURIComponent(user.id) + '">APPROVE</button> <button class="btn alt" data-vendor-status="rejected" data-user-id="' + encodeURIComponent(user.id) + '">REJECT</button>'
+      : status === 'active'
+        ? '<button class="btn alt" data-vendor-status="suspended" data-user-id="' + encodeURIComponent(user.id) + '">SUSPEND</button>'
+        : '<button class="btn" data-vendor-status="active" data-user-id="' + encodeURIComponent(user.id) + '">REACTIVATE</button>';
+    return '<tr><td>' + escapeHtml(user.id) + '</td><td>' + escapeHtml(user.business_name || '—') +
+      '</td><td>' + escapeHtml(user.business_type || '—') + '</td><td>' + escapeHtml(user.name) +
+      '</td><td>' + escapeHtml(user.email) + '</td><td>' + escapeHtml(user.city || '—') +
+      '</td><td>' + escapeHtml(status) + '</td><td>' + actions + '</td></tr>';
+  }).join('');
   $('#dashContent').innerHTML =
     '<div class="grid">' +
     [['Customers', stats.customers], ['Vendors', stats.vendors], ['Pending approvals', stats.pending_vendors],
@@ -69,30 +81,34 @@ async function loadAdmin() {
      ['Paid revenue', '₹' + Number(stats.paid_revenue).toLocaleString('en-IN')]]
       .map((item) => '<article class="card"><span class="muted">' + item[0] +
         '</span><div class="metric">' + item[1] + '</div></article>').join('') +
-    '</div><section class="card"><h3>Vendor applications</h3><div id="adminVendors">' +
-    makeTable(users, [['id','User ID'], ['name','Name'], ['email','Email'], ['status','Status'], ['created_at','Joined']]) +
-    '</div><div class="row"><input id="vendorUserId" type="number" placeholder="Vendor user ID" style="padding:10px;width:150px">' +
-    '<button class="btn" id="approveVendor" type="button">APPROVE</button>' +
-    '<button class="btn alt" id="suspendVendor" type="button">SUSPEND</button></div>' +
-    '<p id="adminActionMessage" class="status"></p></section>' +
-    '<section class="card"><h3>All orders</h3>' +
+    '</div><section class="card"><h3>Vendor applications & access control</h3>' +
+    '<p class="muted">Review the business details before approving a vendor. Pending vendors cannot sign in or appear in customer listings.</p>' +
+    '<p id="adminActionMessage" class="status"></p><div id="adminVendors" style="overflow:auto">' +
+    (users.length ? '<table class="table"><thead><tr><th>User ID</th><th>Business</th><th>Type</th><th>Contact name</th><th>Email</th><th>City</th><th>Status</th><th>Admin action</th></tr></thead><tbody>' + vendorRows + '</tbody></table>' : '<p class="muted">No vendor applications yet.</p>') +
+    '</div></section><section class="card"><h3>All orders</h3>' +
     makeTable(orders, [['id','Order'], ['customer_name','Customer'], ['business_name','Vendor'], ['status','Status'], ['amount','Amount']]) +
     '</section>';
-  async function changeVendorStatus(status) {
-    const id = $('#vendorUserId').value;
-    if (!id) { showMessage('#adminActionMessage', 'Enter the vendor user ID first.', true); return; }
+  $('#adminVendors')?.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-vendor-status]');
+    if (!button) return;
+    const id = button.getAttribute('data-user-id');
+    const status = button.getAttribute('data-vendor-status');
+    if (!id || !['active','rejected','suspended'].includes(status)) return;
+    const action = status === 'active' ? 'approve/reactivate' : status;
+    if (!confirm('Are you sure you want to ' + action + ' this vendor?')) return;
+    button.disabled = true;
     try {
       await api('/admin/users/' + encodeURIComponent(id) + '/status', {
         method: 'PATCH', body: JSON.stringify({ status })
       });
-      showMessage('#adminActionMessage', 'Vendor status updated.');
+      showMessage('#adminActionMessage', 'Vendor status updated successfully.');
       await loadAdmin();
-    } catch (error) { showMessage('#adminActionMessage', error.message, true); }
-  }
-  $('#approveVendor').addEventListener('click', () => changeVendorStatus('active'));
-  $('#suspendVendor').addEventListener('click', () => changeVendorStatus('suspended'));
+    } catch (error) {
+      showMessage('#adminActionMessage', error.message, true);
+      button.disabled = false;
+    }
+  });
 }
-
 async function loadVendor() {
   const [profile, orders, services] = await Promise.all([
     api('/vendor/me'), api('/vendor/orders'), api('/vendor/services')
