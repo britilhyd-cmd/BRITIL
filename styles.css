@@ -17,28 +17,23 @@
 .modal{position:fixed;inset:0;background:#0e1712a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:80}.modal.open{display:flex}.modal-panel{background:#fbfaf7;padding:35px;max-width:520px;width:100%;position:relative;box-shadow:0 25px 80px #0004}.modal-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:27px}.modal-panel h2{font-size:40px}.modal-panel>p{font-size:10px;line-height:1.8;color:var(--muted)}.modal-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.modal-facts span{font-size:8px;color:#7b857b}.modal-facts strong{display:block;font-size:10px;color:#26372f;margin-top:6px}
 @media(max-width:900px){.header{padding:0 5%}.menu-btn{display:block}.header nav{display:none;position:absolute;top:82px;left:0;right:0;background:#fbfaf7;padding:20px 6%;flex-direction:column;align-items:stretch;gap:16px;border-bottom:1px solid var(--line)}.header nav.open{display:flex}.hero{padding:58px 7%;grid-template-columns:1fr;gap:40px}.hero-art{max-width:650px;width:100%;margin:auto;height:440px}.value-bar{grid-template-columns:1fr 1fr;padding:22px 7%}.section{padding:78px 7%}.suggest-layout,.profile-layout,.measurement-layout,.partner-layout,.grievance,.rating-contact{grid-template-columns:1fr;gap:38px}.contact-column{border:0;padding:0}.boutique-grid,.tailor-grid,.quote-grid{grid-template-columns:1fr 1fr}.policy-grid{grid-template-columns:1fr 1fr}.journey{grid-template-columns:1fr 1fr}.footer{flex-wrap:wrap}.footer p{width:100%;order:3}}
 @media(max-width:580px){.logo-word{font-size:17px}.logo-box{width:35px;height:35px}.hero{padding-top:45px}.hero h1{font-size:51px}.hero-art{height:350px}.art-label{left:-8px}.hero-points{display:grid;gap:9px}.section-head{display:block}.section-head>p{margin-top:18px}.boutique-grid,.tailor-grid,.quote-grid,.policy-grid,.support-grid,.journey{grid-template-columns:1fr}.boutique img{height:340px}.two-fields{grid-template-columns:1fr}.suggest-card,.form-card{padding:22px}.search-line{flex-direction:column}.search-line input,.search-line select{width:100%;min-width:0}.profile-facts{gap:3px}.profile-facts b{font-size:9px}.measure-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.submit-line{align-items:flex-start;flex-direction:column}.footer{display:grid;grid-template-columns:1fr 1fr}.footer p,.footer>small{grid-column:1/-1}.footer>div{flex-direction:column;gap:9px}}
-
-/* BRITL international atelier palette — bright ivory, midnight, teal and champagne */
-:root{--ink:#14283b;--muted:#65788a;--cream:#f6f9fb;--paper:#ffffff;--olive:#0b8f91;--line:#dce6ec;--serif:'Playfair Display',Georgia,serif}
-body{background:#f6f9fb;color:#14283b}
-a{color:#087f83}
-::selection{background:#c9eeee;color:#14283b}
-.header{background:rgba(255,255,255,.96);border-bottom-color:#dce6ec;box-shadow:0 5px 24px #10283b08}
-.logo-box{border-color:#14283b;color:#14283b}.logo-box:after{border-color:#0b8f9145}
-.logo-word{color:#14283b}.logo-word small{color:#6d8292}
-.btn{background:#087f83;color:#fff;border-color:#087f83;box-shadow:0 7px 18px #087f8325}
-.btn:hover{background:#066c70;border-color:#066c70;transform:translateY(-1px)}
-.btn.secondary{background:#fff;color:#14283b;border-color:#c9d7df;box-shadow:none}
-.btn.secondary:hover{border-color:#087f83;color:#087f83;background:#f1fbfb}
-.hero{background:linear-gradient(115deg,#f6fafc 0%,#eef8f8 58%,#fff 100%)}
-.hero h1,.section h2,.section-head h2{color:#14283b}
-.hero h1 em,.section h2 em{color:#0b8f91}
-.kicker,.eyebrow{color:#a17b42}
-.value-strip,.value-bar{background:#14283b;color:#f7fbff}
-.feature,.feature-card,.form-card,.suggest-card,.journey-card{background:#fff;border-color:#dce6ec;box-shadow:0 12px 34px #14283b0b}
-.section.white{background:#fff}
-.field input,.field select,.field textarea,input,select,textarea{border-color:#d4e0e7}
-.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #0b8f9124;border-color:#0b8f91}
-.category-list .btn{border-radius:999px}
-.footer{background:#14283b;color:#e8f0f5}
-@media(prefers-reduced-motion:no-preference){.feature,.journey-card,.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}}
+/* BRITL signature palette — burgundy, warm ivory and champagne */
+:root{--ink:#34212a;--muted:#776d72;--cream:#fbf6ef;--paper:#fffdfa;--olive:#8a5265;--line:#eadfd9}
+body{background:#fbf6ef;color:#34212a}
+a{color:#65213d}
+::selection{background:#ead6dc;color:#34212a}
+.header{background:rgba(255,253,250,.96);border-bottom-color:#eadfd9}
+.logo-box{border-color:#4b172d;color:#4b172d}.logo-box:after{border-color:#4b172d35}
+.logo-word{color:#4b172d}.logo-word small{color:#80666a}
+.btn{background:#57162e;color:#fff;border-color:#57162e}
+.btn:hover{background:#75446f;border-color:#75446f}
+.btn.secondary{background:#fffaf6;color:#57162e;border-color:#d8c0c8;box-shadow:none}
+.btn.secondary:hover{border-color:#b98b9c;color:#4b172d;background:#f8ecef}
+.hero{background:linear-gradient(115deg,#fbf6ef 0%,#f7edf0 58%,#fffdfa 100%)}
+.hero h1,.section h2,.section-head h2{color:#34212a}
+.hero h1 em,.section h2 em{color:#75446f}
+.kicker,.eyebrow{color:#a17b50}
+.value-strip,.value-bar{background:#42192d;color:#fff8f5}
+.feature,.feature-card,.form-card,.suggest-card,.journey-card{background:#fffdfa;border-color:#eadfd9;box-shadow:0 12px 34px #4b172d0b}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #9a536c24;border-color:#9a536c}
+.footer{background:#42192d;color:#f8ecef}
