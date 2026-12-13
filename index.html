@@ -80,6 +80,45 @@ body{background:#fffaf4}.announcement{background:#542039}.header{background:#fff
 .hero{background:linear-gradient(112deg,#fff8ec 0%,#fff4ef 54%,#f5e8e8 100%)}.hero h1{color:#321827}.hero-copy{color:#6f6268}.art-tag{background:#fffefa;box-shadow:0 12px 28px #35132112}
 .value-strip,.section.white{background:#fffefa}.value-icon{background:#f8eee8;color:#6a2942}.journey-card,.feature{background:#fffefa;border-color:#eadbd4;box-shadow:0 9px 26px #3513210a}.journey-card:hover,.feature:hover{border-color:#d9c2b8;box-shadow:0 13px 30px #35132112}
 .category-list span{background:#fffefa;border-color:#eadbd4}.split-art{background:#f6e9e2}.section-head h2,.split-copy h2{color:#34212a}.kicker{color:#a77c43}.btn.secondary{background:#fffaf6;color:var(--wine);border-color:#d8c0c8}.btn.secondary:hover{background:#f8ecef;border-color:#c9aab5}.cta{background:linear-gradient(110deg,#65213d,#78304e)}.footer{background:#42192d}
+
+/* BRITL form system — refined cards, aligned fields and responsive spacing */
+.form-card{
+  width:min(860px,100%);margin:0 auto;padding:clamp(22px,4vw,38px);
+  background:#fff;border:1px solid #eadbd4;border-radius:16px;
+  box-shadow:0 18px 48px #3513210d;
+}
+.form-card h3{font:600 25px/1.2 'Playfair Display',serif;color:#542039;margin:0 0 8px}
+.form-card>p{font-size:13px;line-height:1.75;color:#786b70;margin:0 0 24px}
+.form-card form{display:grid;gap:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0;color:#57464e;font-size:12px;font-weight:700;letter-spacing:.15px}
+.field input,.field select,.field textarea{
+  display:block;width:100%;min-width:0;min-height:48px;padding:12px 14px;
+  border:1px solid #e4d6d1;border-radius:8px;background:#fffdfa;
+  color:#34242c;font:400 14px 'DM Sans',sans-serif;outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.field textarea{min-height:116px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:#9b536c;background:#fff;box-shadow:0 0 0 3px #9b536c1a;
+}
+.field input::placeholder,.field textarea::placeholder{color:#a39798}
+.form-card .btn{justify-self:start;min-height:46px;padding:13px 22px;border-radius:7px;font-size:11px}
+.form-status{min-height:20px;margin:0;color:#6b344b;font-size:12px;line-height:1.6}
+#suggest-me,#book-appointment{scroll-margin-top:100px}
+#suggest-me .form-card{max-width:820px}
+#book-appointment .form-card{max-width:900px}
+#book-appointment .form-card form{gap:20px}
+#book-appointment .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#suggest-me{background:linear-gradient(180deg,#fffefa 0%,#fbf4ef 100%)}
+#book-appointment{background:linear-gradient(180deg,#fbf4ef 0%,#fffefa 100%)}
+@media(max-width:640px){
+  .form-card{padding:21px 17px;border-radius:12px}
+  .form-grid,#book-appointment .form-grid{grid-template-columns:1fr;gap:15px}
+  .form-card form{gap:15px}
+  .form-card .btn{width:100%;justify-content:center}
+}
+
 </style>
 </head>
 <body>
@@ -106,7 +145,8 @@ body{background:#fffaf4}.announcement{background:#542039}.header{background:#fff
 </div></section>
 
 <section class="section white" id="product-selection"><div class="container"><div class="section-head"><div class="kicker">CHOOSE WHAT YOU WANT TO CREATE</div><h2>Product <em>selection.</em></h2><p>Choose a garment category to start your custom stitching request. Share your design, measurements and preferred preview option.</p></div><div class="category-list"><a class="btn secondary" href="/product-selection.html?category=Designer%20blouse">Designer blouses</a><a class="btn secondary" href="/product-selection.html?category=Sarees%20%26%20ethnic%20wear">Sarees & ethnic wear</a><a class="btn secondary" href="/product-selection.html?category=Lehengas%20%26%20bridal%20wear">Lehengas & bridal wear</a><a class="btn secondary" href="/product-selection.html?category=Kurtas%20%26%20salwar%20sets">Kurtas & salwar sets</a><a class="btn secondary" href="/product-selection.html?category=Shirts%20%26%20trousers">Shirts & trousers</a><a class="btn secondary" href="/product-selection.html?category=Suits%20%26%20sherwanis">Suits & sherwanis</a><a class="btn secondary" href="/product-selection.html?category=Dresses%20%26%20western%20wear">Dresses & western wear</a><a class="btn secondary" href="/product-selection.html?category=Kidswear">Kidswear</a></div><div style="text-align:center;margin-top:24px"><a class="btn" href="/product-selection.html">Start product selection ↗</a></div></div></section>
-\n<section class="section white" id="boutique-showcase"><div class="container"><div class="section-head"><div class="kicker">THE BRITL EDIT</div><h2>Boutique <em>showcase.</em></h2><p>Discover tailoring partners by craft, garment speciality and service area. Verified boutique profiles and live collections will appear here as partners are onboarded.</p></div><div class="feature-grid"><article class="feature"><h3>Ethnic & occasion wear</h3><p>Blouse design, saree styling, festive outfits and traditional finishing.</p></article><article class="feature"><h3>Bridal & bespoke</h3><p>Lehengas, bridal blouses, sherwanis and custom occasion wear.</p></article><article class="feature"><h3>Contemporary tailoring</h3><p>Shirts, trousers, dresses, suits, alterations and made-to-measure fits.</p></article></div><p class="preview-note">Only approved vendor listings should be displayed as verified partners. No sample vendor identities or ratings are presented as real.</p></div></section>
+
+<section class="section white" id="boutique-showcase"><div class="container"><div class="section-head"><div class="kicker">THE BRITL EDIT</div><h2>Boutique <em>showcase.</em></h2><p>Discover tailoring partners by craft, garment speciality and service area. Verified boutique profiles and live collections will appear here as partners are onboarded.</p></div><div class="feature-grid"><article class="feature"><h3>Ethnic & occasion wear</h3><p>Blouse design, saree styling, festive outfits and traditional finishing.</p></article><article class="feature"><h3>Bridal & bespoke</h3><p>Lehengas, bridal blouses, sherwanis and custom occasion wear.</p></article><article class="feature"><h3>Contemporary tailoring</h3><p>Shirts, trousers, dresses, suits, alterations and made-to-measure fits.</p></article></div><p class="preview-note">Only approved vendor listings should be displayed as verified partners. No sample vendor identities or ratings are presented as real.</p></div></section>
 <section class="section" id="find-stylist"><div class="container"><div class="section-head"><div class="kicker">MEET THE MAKERS</div><h2>Find a <em>stylist.</em></h2><p>Find a tailor or stylist by garment speciality, experience, portfolio, location and customer feedback.</p></div><div class="feature-grid"><article class="feature"><h3>Browse by speciality</h3><p>Blouses, bridal wear, ethnic wear, western wear, menswear, kidswear and alterations.</p></article><article class="feature"><h3>Review their work</h3><p>Compare portfolios, service details, verified status and genuine customer reviews.</p></article><article class="feature"><h3>Choose with confidence</h3><p>Contact your selected partner to discuss the design, quote and expected delivery.</p></article></div><p class="preview-note">Stylist search will populate from approved vendor profiles once vendor onboarding and verification are connected.</p></div></section>
 <section class="section white" id="suggest-me"><div class="container"><div class="section-head"><div class="kicker">YOUR PERSONAL STYLE ASSISTANT</div><h2>Suggest <em>me.</em></h2><p>Not sure what to stitch? Start with your occasion, garment type and inspiration. BRITL can help turn your idea into a clear design brief.</p></div><div class="form-card"><h3>Create a style brief</h3><p>Use this brief to explain what you have in mind to your chosen tailor.</p><form id="suggestForm"><div class="form-grid"><label class="field">Garment type<select name="garment"><option>Designer blouse</option><option>Saree / ethnic wear</option><option>Lehenga / bridal wear</option><option>Kurta / salwar set</option><option>Shirt / trousers</option><option>Sherwani / suit</option><option>Dress / western wear</option><option>Kidswear</option></select></label><label class="field">Occasion<select name="occasion"><option>Everyday</option><option>Work</option><option>Festive</option><option>Wedding</option><option>Party / special occasion</option></select></label></div><label class="field">Your idea<textarea name="idea" placeholder="Describe colour, fabric, neckline, sleeves, fit and details…"></textarea></label><button class="btn" type="submit">Create my brief</button><p class="form-status" id="suggestStatus" aria-live="polite"></p></form></div></div></section>
 <section class="section" id="tailor-partner"><div class="container"><div class="section-head"><div class="kicker">GROW WITH BRITL</div><h2>Vendor onboarding & <em>verification.</em></h2><p>We welcome boutiques, tailoring studios and independent stylists who want to reach customers looking for custom-made clothing.</p></div><div class="journey"><article class="journey-card"><div class="number">01</div><h3>Register your business</h3><p>Share owner and business contact details, location and service categories.</p></article><article class="journey-card"><div class="number">02</div><h3>Add your services</h3><p>List garment specialities, stitching services, working hours and service areas.</p></article><article class="journey-card"><div class="number">03</div><h3>Submit verification</h3><p>Provide applicable identity, business and address proofs for review.</p></article><article class="journey-card"><div class="number">04</div><h3>Profile review</h3><p>BRITL reviews submitted details before activating a verified public listing.</p></article><article class="journey-card"><div class="number">05</div><h3>Go live</h3><p>Publish your portfolio and receive customer enquiries after approval.</p></article></div><p class="preview-note">Vendor registration and verification workflows must be completed in the vendor portal before listings are described as verified.</p><div style="text-align:center;margin-top:22px"><a class="btn" href="https://britil-platform.onrender.com/vendor">Vendor portal ↗</a></div></div></section>
