@@ -232,6 +232,95 @@ body[data-portal="admin"] .portal-entry,body[data-portal="vendor"] .portal-entry
  #register #vendorFields .field:last-child{grid-column:auto}
 }
 #register .consent-field{display:block;font-size:12px;line-height:1.7;color:#65545d}#register .consent-field input{width:auto;margin-right:8px;accent-color:#54172f}#register .consent-field a{color:#54172f;text-decoration:underline;font-weight:700}#register input:focus,#register select:focus,#register textarea:focus,#login input:focus{outline:3px solid #bd965d38;border-color:#9a7650}#register .field input,#register .field select{min-height:46px}#register .field{gap:8px}@media(min-width:761px){#register{align-self:start}}@media(max-width:760px){#register .consent-field{font-size:11px}}
+
+/* BRITL unified brand system — burgundy, white and champagne */
+:root{
+ --britl-burgundy:#5a1834;
+ --britl-deep:#3f1025;
+ --britl-rose:#8b3e5b;
+ --britl-gold:#c5a16a;
+ --britl-ivory:#fbf7f3;
+ --britl-white:#ffffff;
+ --britl-ink:#34232c;
+ --britl-muted:#786b72;
+ --britl-line:#eadfe3;
+ --wine:var(--britl-burgundy);
+ --wine2:var(--britl-rose);
+ --gold:var(--britl-gold);
+ --cream:var(--britl-ivory);
+ --ink:var(--britl-ink);
+ --muted:var(--britl-muted);
+ --line:var(--britl-line);
+ --portal-ink:var(--britl-ink);
+ --portal-teal:var(--britl-burgundy);
+ --portal-gold:var(--britl-gold);
+ --portal-bg:var(--britl-ivory);
+ --portal-line:var(--britl-line);
+}
+html,body{background:var(--britl-ivory);color:var(--britl-ink)}
+a{color:var(--britl-burgundy)}
+a:hover{color:var(--britl-rose)}
+::selection{background:#ead5de;color:var(--britl-deep)}
+.header,.top{background:rgba(255,255,255,.97);border-color:var(--britl-line)}
+.brand,.brand-word,.brand-b,.brand-ri,.brand-tail,.logo-word{color:var(--britl-burgundy)}
+.brand small,.logo-word small{color:var(--britl-muted)}
+.btn,.primary,.nav-button,.admin-nav button.active,.tabs button.active{
+ background:var(--britl-burgundy);border-color:var(--britl-burgundy);color:#fff;
+}
+.btn:hover,.primary:hover,.nav-button:hover,.admin-nav button.active:hover,.tabs button.active:hover{
+ background:var(--britl-deep);border-color:var(--britl-deep);color:#fff;
+}
+.btn.secondary,.btn.alt,.outline,.under-link{
+ background:#fff;color:var(--britl-burgundy);border-color:#d8c2cb;
+}
+.btn.secondary:hover,.btn.alt:hover,.outline:hover{
+ background:#f7edf1;color:var(--britl-deep);border-color:var(--britl-rose);
+}
+.kicker,.eyebrow,.form-title span,.meta,.verified,.zero-fee{color:var(--britl-gold)}
+.hero{background:linear-gradient(120deg,#fbf7f3 0%,#f5e9ed 55%,#fff 100%)}
+.hero h1,.title,.section h2,.section-head h2,.step h2,.card-heading h3{color:var(--britl-ink)}
+.hero h1 em,.section h2 em,.section-head h2 em{color:var(--britl-rose)}
+.value-strip,.value-bar,.profile-band,.testimonials,.support,.footer,.cta{
+ background:var(--britl-deep);color:#fff;
+}
+.value-strip b,.value-bar b,.value-icon,.journey-step>b,.journey-step>i{color:var(--britl-gold)}
+.section.white,.card,.feature,.feature-card,.form-card,.suggest-card,.journey-card,
+.tailor-card,.policy-grid article,.measurement-card,.modal-panel,#auth .card,
+#forgotPanel,#resetPanel,.admin-panel .card{
+ background:var(--britl-white);border-color:var(--britl-line);
+}
+.suggest-wrap,.measurement-section,.partner-section,.policy-note,.notice{
+ background:#f4ecee;
+}
+input,select,textarea,.field input,.field select,.field textarea,
+.search-line input,.search-line select{
+ color:var(--britl-ink);border-color:#ddcdd4;background:#fff;
+}
+input:focus,select:focus,textarea:focus,.field input:focus,.field select:focus,
+.field textarea:focus{
+ outline:3px solid #8b3e5b24;border-color:var(--britl-rose);
+}
+.tabs button,.admin-nav button{background:#f7eef1;color:var(--britl-burgundy);border-color:#e5d3da}
+.table th{background:#f6edf0;color:var(--britl-burgundy)}
+.metric,.metric-card strong,.vendor-summary-meta strong{color:var(--britl-burgundy)}
+.pill,.count-badge,.status-pill{background:#f3e8ed;color:var(--britl-burgundy)}
+.status-active,.status-delivered,.status-ready{background:#edf4ee;color:#286443}
+.status-pending,.status-in_progress{background:#fbf1df;color:#8b5b13}
+.status-rejected,.status-suspended,.status-cancelled{background:#f8e9ec;color:#96384b}
+#auth h2,#dashContent h3,.empty-state strong,.settings-form h3,
+.vendor-summary h2,.metric-card strong,.card-heading h3{color:var(--britl-burgundy)}
+#dashContent .choice{background:#fffaf8;color:var(--britl-burgundy);border-color:var(--britl-line)}
+#dashContent .choice input,#register .consent-field input{accent-color:var(--britl-burgundy)}
+#register .consent-field a,.customer-site-link,.settings-links a{color:var(--britl-burgundy)}
+.portal-entry{background:linear-gradient(120deg,var(--britl-deep),var(--britl-burgundy));border-color:#7b3a55;color:#fff}
+.portal-entry .portal-hint{color:#f3e6eb}
+.portal-footer{border-color:var(--britl-line);color:#8b7b83}
+.portal-footer a,.settings-links a{color:var(--britl-burgundy)}
+.choice.selected,.choice:hover{border-color:var(--britl-rose);background:#f8eef2}
+.progress span.active{background:var(--britl-burgundy)}
+.notice{border-color:#e8d7bd;color:#725b3c}
+.err{color:#a43b32}.ok,.status.ok{color:#526c45}
+@media(max-width:900px){.header nav{background:#fff;border-color:var(--britl-line)}}
 </style></head><body><header class="top"><a class="brand" href="/"><span class="brand-b">B</span><span class="brand-ri">ri</span><span class="brand-tail">TL</span><small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a><a href="https://vasundharapro.in">Back to BRITL website ↗</a></header><main class="wrap"><div class="eyebrow">BRITL CONNECT</div><h1 class="title">Welcome to BRITL</h1><p class="muted">Your fabric. Your tailor. Your style.</p><section id="portalChooser" class="portal-entry"><div class="portal-actions"><span class="portal-primary">SECURE BRITL ACCESS</span></div><p class="portal-hint" id="portalHint">Sign in or create your customer account to get started.</p></section><section id="forgotPanel" class="card hidden"><h2>Reset your password</h2><p class="muted">We'll email a secure reset link to the registered BRITL Super Admin email.</p><form id="forgotForm"><label class="field">Admin email<input name="email" type="email" value="b.sriprasanth@gmail.com" required></label><button class="btn">SEND RESET LINK</button><p id="forgotMsg" class="status"></p></form><button class="btn alt" id="backToLogin">BACK TO SIGN IN</button></section><section id="resetPanel" class="card hidden"><h2>Choose a new password</h2><form id="resetForm"><label class="field">New password (minimum 15 characters)<input name="newPassword" type="password" minlength="15" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="15" required autocomplete="new-password"></label><button class="btn">RESET PASSWORD</button><p id="resetMsg" class="status"></p></form></section><section id="auth" class="grid"><form class="card" id="login"><h2>Sign in</h2><label class="field">Email<input name="email" type="email" required autocomplete="username" placeholder="b.sriprasanth@gmail.com"></label><label class="field">Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">SIGN IN</button><p id="loginMsg" class="status"></p><button type="button" class="btn alt" id="showForgot">FORGOT PASSWORD?</button></form><form class="card" id="register"><h2>Create account</h2><label class="field">Account type<select name="role" id="role"><option value="customer">Customer</option><option value="vendor">Vendor / Boutique</option></select></label><label class="field">Full name<input name="name" required></label><label class="field">Email<input name="email" type="email" required></label><label class="field">Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="7" maxlength="20" pattern="[0-9+() .-]{7,20}" placeholder="+91 98765 43210" required></label><div id="vendorFields" class="hidden"><label class="field">Business / boutique name<input name="businessName" required></label><label class="field">Business type<select name="businessType" required><option value="">Choose business type</option><option>Tailoring Boutique</option><option>Designer Studio</option><option>Independent Tailor</option><option>Embroidery / Alterations</option></select></label><label class="field">City<input name="city" placeholder="e.g. Hyderabad" autocomplete="address-level2" required></label><label class="field">About your business<textarea name="description" maxlength="1000" placeholder="Specialities, experience, services and what makes your studio unique"></textarea></label></div><label class="field">Password (minimum 8 characters)<input name="password" id="registerPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm password<input name="confirmPassword" id="confirmRegisterPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field consent-field"><span><input type="checkbox" name="privacyConsent" value="yes" required> I agree to BRITL’s <a href="/#policies" target="_blank" rel="noopener">policies</a> and consent to the use of my account details to provide the platform service.</span></label><button class="btn alt">CREATE ACCOUNT</button><p id="registerMsg" class="status"></p></form></section><footer class="portal-footer"><a href="/admin">Administrator access</a><span>BRITL · Your fabric. Your tailor. Brought to life.</span></footer><section id="dashboard" class="hidden"><div class="row dashboard-head"><div><div class="eyebrow" id="roleLabel"></div><h2 class="title" id="welcome"></h2></div><div class="row dashboard-actions"><button type="button" class="btn alt hidden" id="adminSettingsQuick">SETTINGS ⚙</button><button class="btn alt" id="logout">SIGN OUT</button></div></div><div id="dashContent"></div></section><footer class="portal-footer"><a href="/customer">Customer Login</a><a href="/vendor">Vendor Login</a><a href="/admin">Admin Login</a><a href="https://vasundharapro.in">BRITL Website</a></footer></main><script>(function(){var p=new URLSearchParams(location.search),a=document.getElementById("auth"),f=document.getElementById("forgotPanel"),x=document.getElementById("resetPanel");if(p.has("resetToken")){a.classList.add("hidden");f.classList.add("hidden");x.classList.remove("hidden");}else if(p.get("recover")==="1"||location.pathname.endsWith("/platform/recover")){a.classList.add("hidden");f.classList.remove("hidden");x.classList.add("hidden");}})();</script><script>
 (function(){
   var selectedPortal=location.pathname==='/vendor'?'vendor':location.pathname==='/admin'?'admin':'customer';
@@ -269,4 +358,4 @@ body[data-portal="admin"] .portal-entry,body[data-portal="vendor"] .portal-entry
   },true);
 })();
 </script>
-<script src="/platform.js?v=20261213-burgundy-theme-1"></script></body></html>
+<script src="/platform.js?v=20261213-unified-burgundy-2"></script></body></html>
