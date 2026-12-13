@@ -128,7 +128,7 @@ async function loadVendor() {
     api('/vendor/me'), api('/vendor/orders'), api('/vendor/services'), api('/vendor/appointments')
   ]);
   const root = $('#dashContent');
-  const stageOptions = ['accepted','in_progress','ready_for_review','confirmed','received','delivered','cancelled'];
+  const stageOptions = ['accepted','in_progress','ready_for_review','cancelled'];
   const orderCards = orders.length ? orders.map(o => {
     const d=o.details||{};
     return '<article class="card"><div class="card-heading"><div><span class="eyebrow">ORDER #'+escapeHtml(o.id)+'</span><h3>'+escapeHtml(o.customer_name)+'</h3><p class="muted">'+escapeHtml(d.category||o.description||'Custom tailoring request')+' · '+escapeHtml(d.gender||'')+'</p></div>'+statusPill(o.status)+'</div>'+
