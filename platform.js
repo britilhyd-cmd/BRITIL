@@ -136,6 +136,7 @@ async function loadVendor() {
     api('/vendor/me'), api('/vendor/orders'), api('/vendor/services'), api('/vendor/appointments')
   ]);
   const root = $('#dashContent');
+  if (!root) { throw new Error('Customer dashboard container is missing. Please refresh the page or contact BRITL support.'); }
   const stageOptions = ['accepted','in_progress','ready_for_review','cancelled'];
   const orderCards = orders.length ? orders.map(o => {
     const d=o.details||{};
@@ -177,6 +178,7 @@ async function loadVendor() {
 async function loadCustomer() {
   const [vendors, orders] = await Promise.all([api('/customer/vendors'), api('/customer/orders')]);
   const root=$('#dashContent');
+  if (!root) { throw new Error('Customer dashboard container is missing. Please refresh the page or contact BRITL support.'); }
   const orderRows=orders.map(o=>{
     const d=o.details||{}, events=o.events||[];
     const statusLabel=String(o.status||'requested').replaceAll('_',' ');
@@ -217,6 +219,7 @@ async function loadCustomer() {
   ];
   let step=0, referenceImage='', collected={};
   const body=root.querySelector('#customerStepBody'), label=root.querySelector('#customerStepLabel'), progress=root.querySelector('#customerProgress');
+  if (!body || !label || !progress) { throw new Error('Customer order form could not load. Please refresh the page.'); }
   progress.innerHTML=Array.from({length:15},()=>'<span style="height:5px;background:#eadfe4;border-radius:5px"></span>').join('');
   function collectStep(){body.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.name||el.type==='file')return;if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;collected[el.name]=el.value;});}
   function showStep(){body.innerHTML=steps[step].html;label.textContent='Step '+(step+1)+' of 15 · '+steps[step].title;Array.from(progress.children).forEach((n,i)=>n.style.background=i<=step?'#57162e':'#eadfe4');root.querySelector('#customerBack').disabled=step===0;root.querySelector('#customerNext').textContent=step===14?'SUBMIT ORDER REQUEST':'CONTINUE';const file=body.querySelector('#referenceFile');if(file)file.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){message('#customerOrderMsg','Please select an image file.',true);return;}const data=await new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.68));};img.onerror=reject;img.src=url;});referenceImage=data;const preview=body.querySelector('#customerImagePreview');preview.src=data;preview.style.display='block';});}
