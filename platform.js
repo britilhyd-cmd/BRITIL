@@ -221,7 +221,7 @@ async function loadCustomer() {
     const vendorId=Number(data.vendorId);
     const description=[data.category,data.gender,data.fabric,data.colour,data.specifications].filter(Boolean).join(' · ');
     const btn=root.querySelector('#customerNext');btn.disabled=true;btn.textContent='SUBMITTING…';
-    try{const order=await api('/customer/orders',{method:'POST',body:JSON.stringify({vendorId,description,details:data})});message('#customerOrderMsg','Order request created successfully. Order ID: #'+order.id+'. Open My Orders to track it.');root.querySelector('[data-tab="myorders"]').click();await loadCustomer();}
+    try{const order=await api('/customer/orders',{method:'POST',body:JSON.stringify({vendorId,description,details:data})});message('#customerOrderMsg','Order request created successfully. Order ID: #'+order.id+'. Open My Orders to track it.');await loadCustomer();root.querySelector('[data-tab="myorders"]').click();}
     catch(error){message('#customerOrderMsg',error.message,true);btn.disabled=false;btn.textContent='SUBMIT ORDER REQUEST';}
   });
   showStep();
