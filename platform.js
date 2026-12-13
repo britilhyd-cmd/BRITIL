@@ -214,9 +214,9 @@ async function loadCustomer() {
   root.querySelector('#customerBack').addEventListener('click',()=>{if(step>0){collectStep();step--;showStep();}});
   root.querySelector('#customerNext').addEventListener('click',async()=>{
     if(!validateStep())return;
-    if(step<14){step++;showStep();return;}
-    const form=root.querySelector('#customerOrderForm'),data=Object.fromEntries(new FormData(form).entries());
-    data.source=body.querySelector('[name=source]:checked')?.value||'Regular product';
+    if(step<14){collectStep();step++;showStep();return;}
+    collectStep();const data={...collected};
+    data.source=data.source||'Regular product';
     data.referenceImage=referenceImage;
     const vendorId=Number(data.vendorId);
     const description=[data.category,data.gender,data.fabric,data.colour,data.specifications].filter(Boolean).join(' · ');
