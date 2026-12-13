@@ -260,7 +260,8 @@ $('#resetForm')?.addEventListener('submit', async event => {
 $('#role')?.addEventListener('change',()=>{const vendor=$('#role').value==='vendor';$('#vendorFields')?.classList.toggle('hidden',!vendor);const pw=$('#registerPassword');if(pw){pw.minLength=8;pw.placeholder='At least 8 characters';const label=pw.closest('.field');if(label)label.firstChild.textContent=vendor?'Password (minimum 8 characters)':'Password (minimum 8 characters)';}});
 $('#register')?.addEventListener('submit',async event=>{
   event.preventDefault();
-  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#registerMsg',result.message||'Application submitted.'); event.currentTarget.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; $('#vendorFields')?.classList.toggle('hidden',$('#role')?.value!=='vendor'); }
+  const form=event.currentTarget;
+  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(form))}); message('#registerMsg',result.message||'Application submitted.'); form.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; $('#vendorFields')?.classList.toggle('hidden',$('#role')?.value!=='vendor'); }
   catch(error){message('#registerMsg',error.message,true);}
 });
 $('#logout')?.addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST'});location.assign('/admin');}catch(error){alert(error.message);}});
