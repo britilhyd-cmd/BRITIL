@@ -124,9 +124,10 @@ async function loadAdmin() {
   });
   root.querySelector('#passwordForm')?.addEventListener('submit', async event => {
     event.preventDefault();
+    const form = event.currentTarget;
     try {
-      const result = await api('/admin/change-password', {method:'POST',body:JSON.stringify(formValues(event.currentTarget))});
-      message('#passwordMsg', result.message); event.currentTarget.reset();
+      const result = await api('/admin/change-password', {method:'POST',body:JSON.stringify(formValues(form))});
+      message('#passwordMsg', result.message); if (form && typeof form.reset === 'function') form.reset();
     } catch (error) { message('#passwordMsg', error.message, true); }
   });
   $('#adminSettingsQuick')?.addEventListener('click', () => root.querySelector('[data-tab="settings"]')?.click());
@@ -158,7 +159,7 @@ async function loadVendor() {
     table(appointments, [['customer_name','Customer'],['scheduled_at','Date & time'],['note','Notes'],['status','Status']]) + '</div></section>' +
     '<section data-panel="profile" class="admin-panel hidden"><div class="card"><span class="eyebrow">PARTNER PROFILE</span><h3>' + escapeHtml(profile.business_name) + '</h3><p><b>Category:</b> ' + escapeHtml(profile.business_type) + '</p><p><b>City:</b> ' + escapeHtml(profile.city) + '</p><p><b>About:</b> ' + escapeHtml(profile.description || 'Business profile') + '</p><p><b>Account status:</b> ' + statusPill('Active') + '</p></div></section><section data-panel="security" class="admin-panel hidden"><div class="card"><span class="eyebrow">ACCOUNT SECURITY</span><h3>Change your password</h3><p class="muted">Use your current password to set a new password. No email or OTP is needed.</p><form id="vendorPasswordForm" class="settings-form"><label class="field">Current password<input name="currentPassword" type="password" required autocomplete="current-password"></label><label class="field">New password (minimum 8 characters)<input name="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">CHANGE PASSWORD</button><p id="vendorPasswordMsg" class="status"></p></form></div></section>';
   activateTabs(root);
-  root.querySelector('#vendorPasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();try{const r=await api('/vendor/change-password',{method:'POST',body:JSON.stringify(formValues(e.currentTarget))});message('#vendorPasswordMsg',r.message);e.currentTarget.reset();}catch(err){message('#vendorPasswordMsg',err.message,true);}});
+  root.querySelector('#vendorPasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;try{const r=await api('/vendor/change-password',{method:'POST',body:JSON.stringify(formValues(form))});message('#vendorPasswordMsg',r.message);if(form&&typeof form.reset==='function')form.reset();}catch(err){message('#vendorPasswordMsg',err.message,true);}});
   root.querySelector('#serviceForm')?.addEventListener('submit', async event => {
     event.preventDefault();
     try { await api('/vendor/services', {method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#serviceMessage','Service added successfully.'); await loadVendor(); root.querySelector('[data-tab="services"]')?.click(); }
@@ -268,7 +269,7 @@ $('#register')?.addEventListener('submit',async event=>{
   const form=event.currentTarget,pw=form.elements.password,confirm=form.elements.confirmPassword;
   if(pw.value!==confirm.value){confirm.setCustomValidity('Passwords do not match.');confirm.reportValidity();confirm.setCustomValidity('');return;}
   if(!form.reportValidity())return;
-  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(form))}); message('#registerMsg',result.message||'Application submitted.'); form.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; syncVendorRegistrationFields(); }
+  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(form))}); message('#registerMsg',result.message||'Application submitted.'); if(form&&typeof form.reset==='function')form.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; syncVendorRegistrationFields(); }
   catch(error){message('#registerMsg',error.message,true);}
 });
 $('#logout')?.addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST'});location.assign('/admin');}catch(error){alert(error.message);}});
