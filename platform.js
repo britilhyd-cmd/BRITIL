@@ -51,6 +51,12 @@ async function loadDashboard() {
   try {
     const { user } = await api('/auth/me');
     if (!user) { auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden'); return; }
+    const expectedPortal = document.body.dataset.portal;
+    if (['customer','vendor','admin'].includes(expectedPortal) && user.role !== expectedPortal) {
+      auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden');
+      message('#loginMsg', 'A different account is already signed in in this browser. Sign out first, then sign in to the ' + expectedPortal + ' portal.', true);
+      return;
+    }
     auth?.classList.add('hidden'); dashboard?.classList.remove('hidden'); portalChooser?.classList.add('hidden');
     $('#welcome').textContent = 'Welcome, ' + user.name;
     $('#roleLabel').textContent = user.role.toUpperCase() + ' WORKSPACE';
