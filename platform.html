@@ -262,7 +262,7 @@ body[data-portal="admin"] .portal-entry,body[data-portal="vendor"] .portal-entry
       var session=await me.json().catch(function(){return {};});
       if(!me.ok||!session.user)throw new Error('Login accepted, but session was not retained. Please check browser cookies.');
       if(session.user.role!==selectedPortal)throw new Error(selectedPortal==='admin'?'This account is not an administrator account.':selectedPortal==='vendor'?'This account is not an approved vendor account.':'This is not a customer account. Please choose the correct sign-in.');
-      show('Sign-in successful. Opening your dashboard…',false);location.assign('/platform');
+      show('Sign-in successful. Opening your dashboard…',false);location.assign('/'+selectedPortal);
     }catch(err){show(err.name==='AbortError'?'Server did not respond within 20 seconds. Please try once more.':(err.message||'Sign-in failed. Please try again.'),true);}
     finally{if(b){b.disabled=false;b.textContent='SIGN IN';}}
   },true);
