@@ -154,7 +154,7 @@ async function loadVendor() {
     try { await api('/vendor/services', {method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#serviceMessage','Service added successfully.'); await loadVendor(); root.querySelector('[data-tab="services"]')?.click(); }
     catch (error) { message('#serviceMessage',error.message,true); }
   });
-  root.addEventListener('click', async event => {
+  root.onclick = async event => {
     const button = event.target.closest('[data-save-order]');
     if (!button) return;
     const id=button.dataset.saveOrder, status=root.querySelector('[data-order-stage="'+id+'"]')?.value;
@@ -163,7 +163,7 @@ async function loadVendor() {
     button.disabled=true;
     try { await api('/vendor/orders/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({status,note,mediaUrl})}); await loadVendor(); root.querySelector('[data-tab="orders"]')?.click(); message('#orderMessage','Order #'+id+' updated.'); }
     catch(error){message('#orderMessage',error.message,true);button.disabled=false;}
-  });
+  };
 }
 async function loadCustomer() {
   const [vendors, orders] = await Promise.all([api('/customer/vendors'), api('/customer/orders')]);
@@ -225,7 +225,7 @@ async function loadCustomer() {
     catch(error){message('#customerOrderMsg',error.message,true);btn.disabled=false;btn.textContent='SUBMIT ORDER REQUEST';}
   });
   showStep();
-  root.addEventListener('click',async event=>{
+  root.onclick=async event=>{
     const btn=event.target.closest('[data-customer-event]');if(!btn)return;
     const id=btn.dataset.orderId,type=btn.dataset.customerEvent;
     const note=root.querySelector('[data-review-note="'+id+'"]')?.value||'';
@@ -233,7 +233,7 @@ async function loadCustomer() {
     btn.disabled=true;
     try{await api('/customer/orders/'+encodeURIComponent(id)+'/events',{method:'POST',body:JSON.stringify({eventType:type,note,mediaUrl})});await loadCustomer();root.querySelector('[data-tab="myorders"]').click();}
     catch(error){alert(error.message);btn.disabled=false;}
-  });
+  };
 }
 $('#showForgot')?.addEventListener('click', () => { $('#auth').classList.add('hidden'); $('#forgotPanel').classList.remove('hidden'); });
 $('#backToLogin')?.addEventListener('click', () => { $('#forgotPanel').classList.add('hidden'); $('#auth').classList.remove('hidden'); });
