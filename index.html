@@ -52,6 +52,9 @@
 .feature .icon{font-size:21px;color:var(--gold)}
 .feature h3{font:600 19px 'Playfair Display',serif;color:var(--wine);margin:10px 0 7px}
 .feature p{font-size:10px;line-height:1.8;color:var(--muted);margin:0}
+.preview-feature{display:flex;flex-direction:column;align-items:flex-start;min-height:220px}
+.preview-btn{margin-top:auto;padding:11px 14px;font-size:9px}
+.coming-soon{font-size:8px;letter-spacing:1.1px;color:#927d73;margin-top:10px;font-weight:700}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
 .split-art{border-radius:10px;overflow:hidden;background:#f0e4df}.split-art img{display:block;width:100%}
 .split-copy h2{font:600 clamp(32px,4vw,45px)/1.12 'Playfair Display',serif;margin:10px 0 15px;color:var(--ink)}
@@ -86,7 +89,7 @@
 <p class="hero-copy">Choose a tailor you trust, share the design you love, discuss the price and create an outfit made to your measurements. All in one simple BRITL journey.</p>
 <div class="hero-actions"><a class="btn" href="https://britil-platform.onrender.com/customer">Explore BRITL <span>↗</span></a><a class="btn secondary" href="/product-selection.html">Start a stitching request</a></div>
 <div class="hero-note">For women, men and kids · Everyday wear to special occasions</div></div>
-<div class="hero-art"><img src="/assets/britl-home-studio.svg" alt="A customer and tailor sharing a design in a beautiful home boutique studio"><div class="art-tag"><b>Made around you.</b><small>Your fabric, your fit, your finishing.</small></div></div>
+<div class="hero-art"><img src="/assets/britl-home-studio.svg" alt="Hand-drawn BRITL fashion atelier sketch with garment design, dress form and sewing machine"><div class="art-tag"><b>Made around you.</b><small>Your fabric, your fit, your finishing.</small></div></div>
 </div></section>
 <section class="value-strip"><div class="container value-grid">
 <div><span class="value-icon">✂</span><span><b>Choose your tailor</b><small>Compare partner profiles</small></span></div>
@@ -110,10 +113,10 @@
 <article class="feature"><div class="icon">▧</div><h3>Photo-led design brief</h3><p>Share reference images and describe necklines, sleeves, embroidery, patterns, fabric and finishing details.</p></article>
 <article class="feature"><div class="icon">₹</div><h3>Price discussion</h3><p>Discuss the stitching quote, make changes to the design and agree on the cost before you confirm the order.</p></article>
 <article class="feature"><div class="icon">⌗</div><h3>Size charts & custom fit</h3><p>Choose a standard size or provide personal measurements, fit preference and measurement assistance needs.</p></article>
-<article class="feature"><div class="icon">◉</div><h3>Virtual try-on</h3><p>Explore virtual outfit previews as part of the BRITL visualisation experience, where supported.</p></article>
-<article class="feature"><div class="icon">⟳</div><h3>3D & 360° views</h3><p>View garment details from different angles with 3D and 360° previews for supported designs.</p></article>
+<article class="feature preview-feature" id="preview-options"><div class="icon">◉</div><h3>2D Virtual Preview</h3><p>Choose a 2D outfit preview option for your design request. The preview integration will be added in the next development phase.</p><a class="btn preview-btn" href="/product-selection.html?preview=2d">Choose 2D Preview</a><span class="coming-soon">PREVIEW ENGINE COMING SOON</span></article>
+<article class="feature preview-feature"><div class="icon">⟳</div><h3>3D / 360° Preview</h3><p>Choose a 3D or 360° garment preview option to explore the design from every angle when available.</p><a class="btn secondary preview-btn" href="/product-selection.html?preview=3d">Choose 3D / 360°</a><span class="coming-soon">PREVIEW ENGINE COMING SOON</span></article>
 </div>
-<p class="preview-note">Virtual try-on and 3D/360° previews depend on the garment, partner and enabled preview tools. Confirm availability with your selected tailor before placing an order.</p>
+<p class="preview-note">2D and 3D / 360° are selection options at this stage. The preview engines will be connected in a later development phase.</p>
 </div></section>
 <section class="section white" id="about"><div class="container split">
 <div class="split-art"><img src="/assets/britl-home-studio.svg" alt="A warm home boutique where a tailor and customer plan a custom outfit" loading="lazy"></div>
