@@ -53,8 +53,9 @@ async function loadDashboard() {
     if (!user) { auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden'); return; }
     const expectedPortal = document.body.dataset.portal;
     if (['customer','vendor','admin'].includes(expectedPortal) && user.role !== expectedPortal) {
+      try { await api('/auth/logout', { method: 'POST' }); } catch (logoutError) { console.error('Could not clear the previous portal session', logoutError); }
       auth?.classList.remove('hidden'); dashboard?.classList.add('hidden'); portalChooser?.classList.remove('hidden');
-      message('#loginMsg', 'A different account is already signed in in this browser. Sign out first, then sign in to the ' + expectedPortal + ' portal.', true);
+      message('#loginMsg', 'Your previous account session was signed out. Please sign in to the ' + expectedPortal + ' portal.', true);
       return;
     }
     auth?.classList.add('hidden'); dashboard?.classList.remove('hidden'); portalChooser?.classList.add('hidden');
