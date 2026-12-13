@@ -257,11 +257,15 @@ $('#resetForm')?.addEventListener('submit', async event => {
   try { const result=await api('/auth/reset-password',{method:'POST',body:JSON.stringify(data)}); message('#resetMsg',result.message); if(result.ok) setTimeout(()=>location.assign('/admin'),1500); }
   catch(error){message('#resetMsg',error.message,true);}
 });
-$('#role')?.addEventListener('change',()=>{const vendor=$('#role').value==='vendor';$('#vendorFields')?.classList.toggle('hidden',!vendor);const pw=$('#registerPassword');if(pw){pw.minLength=8;pw.placeholder='At least 8 characters';const label=pw.closest('.field');if(label)label.firstChild.textContent=vendor?'Password (minimum 8 characters)':'Password (minimum 8 characters)';}});
+function syncVendorRegistrationFields(){const vendor=$('#role')?.value==='vendor',box=$('#vendorFields');box?.classList.toggle('hidden',!vendor);box?.querySelectorAll('input,select,textarea').forEach(el=>{el.required=vendor&&['businessName','businessType','city'].includes(el.name);});}
+$('#role')?.addEventListener('change',syncVendorRegistrationFields);
+syncVendorRegistrationFields();
 $('#register')?.addEventListener('submit',async event=>{
   event.preventDefault();
-  const form=event.currentTarget;
-  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(form))}); message('#registerMsg',result.message||'Application submitted.'); form.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; $('#vendorFields')?.classList.toggle('hidden',$('#role')?.value!=='vendor'); }
+  const form=event.currentTarget,pw=form.elements.password,confirm=form.elements.confirmPassword;
+  if(pw.value!==confirm.value){confirm.setCustomValidity('Passwords do not match.');confirm.reportValidity();confirm.setCustomValidity('');return;}
+  if(!form.reportValidity())return;
+  try { const result=await api('/auth/register',{method:'POST',body:JSON.stringify(formValues(form))}); message('#registerMsg',result.message||'Application submitted.'); form.reset(); if(document.body.dataset.portal==='vendor')$('#role').value='vendor'; syncVendorRegistrationFields(); }
   catch(error){message('#registerMsg',error.message,true);}
 });
 $('#logout')?.addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST'});location.assign('/admin');}catch(error){alert(error.message);}});
