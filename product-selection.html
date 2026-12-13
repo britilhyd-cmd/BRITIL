@@ -27,6 +27,95 @@
 @media(min-width:1100px){.wrap{max-width:820px}.card{padding:22px}.step h2{font-size:22px}}
 @media(max-width:600px){.wrap{margin:18px auto;padding:0 14px}.title{font-size:32px}.card{padding:16px}.choices{grid-template-columns:1fr 1fr}.choice{padding:11px}.grid{grid-template-columns:1fr}.actions{gap:8px}.btn{padding:11px 10px}}
 
+
+/* BRITL unified brand system — burgundy, white and champagne */
+:root{
+ --britl-burgundy:#5a1834;
+ --britl-deep:#3f1025;
+ --britl-rose:#8b3e5b;
+ --britl-gold:#c5a16a;
+ --britl-ivory:#fbf7f3;
+ --britl-white:#ffffff;
+ --britl-ink:#34232c;
+ --britl-muted:#786b72;
+ --britl-line:#eadfe3;
+ --wine:var(--britl-burgundy);
+ --wine2:var(--britl-rose);
+ --gold:var(--britl-gold);
+ --cream:var(--britl-ivory);
+ --ink:var(--britl-ink);
+ --muted:var(--britl-muted);
+ --line:var(--britl-line);
+ --portal-ink:var(--britl-ink);
+ --portal-teal:var(--britl-burgundy);
+ --portal-gold:var(--britl-gold);
+ --portal-bg:var(--britl-ivory);
+ --portal-line:var(--britl-line);
+}
+html,body{background:var(--britl-ivory);color:var(--britl-ink)}
+a{color:var(--britl-burgundy)}
+a:hover{color:var(--britl-rose)}
+::selection{background:#ead5de;color:var(--britl-deep)}
+.header,.top{background:rgba(255,255,255,.97);border-color:var(--britl-line)}
+.brand,.brand-word,.brand-b,.brand-ri,.brand-tail,.logo-word{color:var(--britl-burgundy)}
+.brand small,.logo-word small{color:var(--britl-muted)}
+.btn,.primary,.nav-button,.admin-nav button.active,.tabs button.active{
+ background:var(--britl-burgundy);border-color:var(--britl-burgundy);color:#fff;
+}
+.btn:hover,.primary:hover,.nav-button:hover,.admin-nav button.active:hover,.tabs button.active:hover{
+ background:var(--britl-deep);border-color:var(--britl-deep);color:#fff;
+}
+.btn.secondary,.btn.alt,.outline,.under-link{
+ background:#fff;color:var(--britl-burgundy);border-color:#d8c2cb;
+}
+.btn.secondary:hover,.btn.alt:hover,.outline:hover{
+ background:#f7edf1;color:var(--britl-deep);border-color:var(--britl-rose);
+}
+.kicker,.eyebrow,.form-title span,.meta,.verified,.zero-fee{color:var(--britl-gold)}
+.hero{background:linear-gradient(120deg,#fbf7f3 0%,#f5e9ed 55%,#fff 100%)}
+.hero h1,.title,.section h2,.section-head h2,.step h2,.card-heading h3{color:var(--britl-ink)}
+.hero h1 em,.section h2 em,.section-head h2 em{color:var(--britl-rose)}
+.value-strip,.value-bar,.profile-band,.testimonials,.support,.footer,.cta{
+ background:var(--britl-deep);color:#fff;
+}
+.value-strip b,.value-bar b,.value-icon,.journey-step>b,.journey-step>i{color:var(--britl-gold)}
+.section.white,.card,.feature,.feature-card,.form-card,.suggest-card,.journey-card,
+.tailor-card,.policy-grid article,.measurement-card,.modal-panel,#auth .card,
+#forgotPanel,#resetPanel,.admin-panel .card{
+ background:var(--britl-white);border-color:var(--britl-line);
+}
+.suggest-wrap,.measurement-section,.partner-section,.policy-note,.notice{
+ background:#f4ecee;
+}
+input,select,textarea,.field input,.field select,.field textarea,
+.search-line input,.search-line select{
+ color:var(--britl-ink);border-color:#ddcdd4;background:#fff;
+}
+input:focus,select:focus,textarea:focus,.field input:focus,.field select:focus,
+.field textarea:focus{
+ outline:3px solid #8b3e5b24;border-color:var(--britl-rose);
+}
+.tabs button,.admin-nav button{background:#f7eef1;color:var(--britl-burgundy);border-color:#e5d3da}
+.table th{background:#f6edf0;color:var(--britl-burgundy)}
+.metric,.metric-card strong,.vendor-summary-meta strong{color:var(--britl-burgundy)}
+.pill,.count-badge,.status-pill{background:#f3e8ed;color:var(--britl-burgundy)}
+.status-active,.status-delivered,.status-ready{background:#edf4ee;color:#286443}
+.status-pending,.status-in_progress{background:#fbf1df;color:#8b5b13}
+.status-rejected,.status-suspended,.status-cancelled{background:#f8e9ec;color:#96384b}
+#auth h2,#dashContent h3,.empty-state strong,.settings-form h3,
+.vendor-summary h2,.metric-card strong,.card-heading h3{color:var(--britl-burgundy)}
+#dashContent .choice{background:#fffaf8;color:var(--britl-burgundy);border-color:var(--britl-line)}
+#dashContent .choice input,#register .consent-field input{accent-color:var(--britl-burgundy)}
+#register .consent-field a,.customer-site-link,.settings-links a{color:var(--britl-burgundy)}
+.portal-entry{background:linear-gradient(120deg,var(--britl-deep),var(--britl-burgundy));border-color:#7b3a55;color:#fff}
+.portal-entry .portal-hint{color:#f3e6eb}
+.portal-footer{border-color:var(--britl-line);color:#8b7b83}
+.portal-footer a,.settings-links a{color:var(--britl-burgundy)}
+.choice.selected,.choice:hover{border-color:var(--britl-rose);background:#f8eef2}
+.progress span.active{background:var(--britl-burgundy)}
+.notice{border-color:#e8d7bd;color:#725b3c}
+.err{color:#a43b32}.ok,.status.ok{color:#526c45}
+@media(max-width:900px){.header nav{background:#fff;border-color:var(--britl-line)}}
 </style></head><body><header class="top"><a class="brand" href="/">BRITL<small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a><a href="/" style="font-size:11px;font-weight:700;color:var(--wine)">← Back to website</a></header><main class="wrap"><div class="eyebrow">YOUR OUTFIT JOURNEY</div><h1 class="title">Product selection</h1><p class="intro">Start with your fabric or choose a regular product. Tell us about the wearer, fit, style and tailoring preferences, then prepare your request.</p><div class="progress" id="progress"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div><div class="step-label"><span id="stepName">Step 1 of 6</span><span id="stepPct">17%</span></div><form id="wizard" class="card">
 <section class="step active" data-title="Choose your starting point"><h2>How would you like to begin?</h2><p class="sub">Upload a fabric / product picture or select a regular product.</p><div class="choices"><button type="button" class="choice" data-group="source" data-value="Upload picture"><strong>Upload picture</strong><small>Fabric, outfit or design inspiration.</small></button><button type="button" class="choice" data-group="source" data-value="Regular product"><strong>Select regular product</strong><small>Choose a garment category in the next step.</small></button></div><label class="field">Picture (optional)<input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Picture preview"></label><p class="muted">Image preview stays in this browser; it is not uploaded. Attach the photo separately in WhatsApp when sending your request.</p></section>
 <section class="step" data-title="Wearer profile"><h2>Who is this outfit for?</h2><div class="grid"><label class="field">Gender / wearer<select name="gender" required><option value="">Choose</option><option>Women</option><option>Men</option><option>Kids</option><option>Unisex</option></select></label><label class="field">Age group<select name="age" required><option value="">Choose</option><option>Child (below 12)</option><option>Teen (13–19)</option><option>Adult (20–59)</option><option>Senior (60+)</option></select></label></div><label class="field">Product / garment category<select name="category" required><option value="">Choose</option><option>Blouse</option><option>Saree / ethnic wear</option><option>Kurta / salwar suit</option><option>Shirt / trousers</option><option>Suit / blazer</option><option>Dress / western wear</option><option>Bridal / occasion wear</option><option>Kidswear</option><option>Alteration</option><option>Other</option></select></label><label class="field">Occasion<input name="occasion" placeholder="Wedding, office, festival…"></label></section>
