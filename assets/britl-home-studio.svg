@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="t d">
+<title id="t">A tailor's boutique at home</title><desc id="d">A customer and tailor discuss a garment design in a warm home atelier with fabrics and a sewing machine.</desc>
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#f7eee3"/><stop offset="1" stop-color="#e8d6d0"/></linearGradient>
+ <linearGradient id="table" x2="0" y2="1"><stop stop-color="#bd8b67"/><stop offset="1" stop-color="#865b49"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#d8a3a5"/><stop offset="1" stop-color="#8c465b"/></linearGradient>
+</defs>
+<rect width="900" height="680" rx="24" fill="url(#wall)"/>
+<rect x="38" y="38" width="824" height="604" rx="18" fill="#fffaf3" opacity=".35"/>
+<rect x="68" y="80" width="230" height="300" rx="8" fill="#d8e0d2"/>
+<rect x="82" y="94" width="202" height="272" rx="4" fill="#f8f4e9"/>
+<path d="M183 94v272M82 230h202" stroke="#c3a78f" stroke-width="9"/>
+<path d="M80 94h205" stroke="#fff" stroke-width="10"/>
+<path d="M58 80q30 22 0 60v240q24-18 40-4V80zM306 80q-24 22 0 60v240q-24-18-40-4V80z" fill="#b56d77" opacity=".8"/>
+<path d="M100 365q30-90 55 0M218 365q-22-90-48 0" stroke="#6e866b" stroke-width="7" fill="none"/>
+<rect x="640" y="92" width="150" height="212" rx="5" fill="#ead7c6"/>
+<path d="M660 276V125h110v151" fill="#7c4b50"/>
+<path d="M660 125h110l-12 110h-86z" fill="#d5a0a1"/>
+<path d="M670 125l22 110M758 125l-22 110" stroke="#f3d8c6" stroke-width="5"/>
+<path d="M675 90h80" stroke="#986f53" stroke-width="9" stroke-linecap="round"/>
+<rect x="665" y="310" width="110" height="10" rx="5" fill="#a87b5d"/>
+<path d="M692 310q-8-54 22-70 29 16 22 70" fill="#9e7e58"/>
+<path d="M707 244q-20-36 5-47 26 11 3 47" fill="#6f8568"/>
+<!-- sofa -->
+<rect x="78" y="430" width="250" height="116" rx="25" fill="#d5b9a6"/>
+<rect x="96" y="405" width="215" height="90" rx="22" fill="#ead9cb"/>
+<rect x="96" y="475" width="215" height="80" rx="20" fill="#c99f8c"/>
+<rect x="117" y="424" width="72" height="62" rx="12" fill="#f2e8db"/>
+<rect x="210" y="424" width="72" height="62" rx="12" fill="#b66d79"/>
+<!-- mannequin -->
+<path d="M502 122q-16-19 0-34 17 15 0 34M486 126h32l-7 24h-18z" fill="#8a6655"/>
+<path d="M478 150q24-18 48 0l25 170h-98z" fill="#763d50"/>
+<path d="M478 150l-26 170M526 150l25 170" stroke="#d7a3a1" stroke-width="5"/>
+<path d="M466 205h70" stroke="#e8c5ad" stroke-width="4"/>
+<!-- table -->
+<path d="M310 485h520l-35 30H280z" fill="url(#table)"/>
+<path d="M330 510v104M790 510v104" stroke="#6e4b3d" stroke-width="18"/>
+<path d="M285 485q230-30 550 0v25H285z" fill="#c69a78"/>
+<!-- fabric rolls -->
+<path d="M338 475l145-68 72 42-148 69z" fill="#76394f"/>
+<path d="M350 473l138-62" stroke="#d6a1a0" stroke-width="5" stroke-dasharray="6 9"/>
+<path d="M470 477l130-70 60 36-128 73z" fill="#d7b28e"/>
+<path d="M484 475l128-66" stroke="#f4e4c9" stroke-width="5" stroke-dasharray="7 8"/>
+<!-- sewing machine -->
+<path d="M616 432v-74q0-34 34-34h73q26 0 26 26v18h-25v-13q0-10-12-10h-50q-14 0-14 15v72" fill="#3c3435"/>
+<path d="M604 432h164v22H604z" fill="#5a4443"/>
+<path d="M680 346h15v67h-15z" fill="#c5a16f"/>
+<circle cx="748" cy="382" r="18" fill="#c49a64" stroke="#3c3435" stroke-width="8"/>
+<path d="M697 411h43v18h-43z" fill="#302d31"/>
+<path d="M704 346v-25" stroke="#3c3435" stroke-width="8"/>
+<path d="M690 320h33" stroke="#3c3435" stroke-width="8" stroke-linecap="round"/>
+<!-- tailor woman -->
+<ellipse cx="575" cy="250" rx="49" ry="57" fill="#a86d50"/>
+<path d="M527 245q-12-80 53-81 57 10 43 87-16-30-36-39-22 27-60 33" fill="#292326"/>
+<path d="M530 299q45-37 91 0l38 130H494z" fill="#7d344d"/>
+<path d="M532 307q30 24 59 0l-11 102h-42z" fill="#d2a06e"/>
+<path d="M548 261q22 12 42 0" stroke="#623d35" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="556" cy="246" r="4" fill="#2b2020"/><circle cx="592" cy="246" r="4" fill="#2b2020"/>
+<path d="M571 250l-4 14 10 1" stroke="#7d493e" stroke-width="3" fill="none"/>
+<path d="M559 277q14 11 28-1" stroke="#fff1df" stroke-width="3" fill="none"/>
+<path d="M515 329l-45 76M631 329l25 70" stroke="#a86d50" stroke-width="19" stroke-linecap="round"/>
+<!-- customer -->
+<ellipse cx="365" cy="276" rx="48" ry="55" fill="#b8795b"/>
+<path d="M317 271q-7-75 53-78 56 10 43 85-22-35-48-41-13 30-48 34" fill="#211f24"/>
+<path d="M323 324q43-35 85 0l35 124H292z" fill="#ead8c4"/>
+<path d="M324 327q35 22 75 0l-10 119h-58z" fill="url(#dress)"/>
+<path d="M333 355l25 15 25-15M358 369v68" stroke="#f3dfd1" stroke-width="4" fill="none"/>
+<path d="M336 286q17 10 35 0" stroke="#623d35" stroke-width="3" fill="none"/>
+<circle cx="346" cy="266" r="4" fill="#2b2020"/><circle cx="379" cy="266" r="4" fill="#2b2020"/>
+<path d="M358 272l-3 13 9 1" stroke="#7d493e" stroke-width="3" fill="none"/>
+<path d="M347 296q12 9 25-1" stroke="#fff1df" stroke-width="3" fill="none"/>
+<path d="M331 350l35 48M402 351l36 36" stroke="#b8795b" stroke-width="16" stroke-linecap="round"/>
+<!-- sketch sheet -->
+<rect x="385" y="445" width="140" height="28" rx="3" fill="#fffaf0" transform="rotate(-7 385 445)"/>
+<path d="M435 450q-10 8-5 18m10-18q10 8 5 18m-10-13h10" stroke="#b46b7a" stroke-width="2" fill="none"/>
+<!-- thread spools -->
+<g><rect x="770" y="456" width="13" height="28" rx="3" fill="#8d3c55"/><rect x="767" y="454" width="19" height="4" rx="2" fill="#d2a06e"/><rect x="767" y="482" width="19" height="4" rx="2" fill="#d2a06e"/><rect x="798" y="449" width="13" height="35" rx="3" fill="#b88b52"/><rect x="795" y="447" width="19" height="4" rx="2" fill="#e8d2a7"/><rect x="795" y="482" width="19" height="4" rx="2" fill="#e8d2a7"/></g>
+<g fill="#c69b74"><circle cx="125" cy="583" r="4"/><circle cx="142" cy="583" r="4"/><circle cx="159" cy="583" r="4"/></g>
+</svg>
