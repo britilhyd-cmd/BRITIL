@@ -255,7 +255,7 @@ body[data-portal="admin"] .portal-entry,body[data-portal="vendor"] .portal-entry
     show('Contacting BRITL securely…',false);
     try{
       var vals=Object.fromEntries(new FormData(f).entries());
-      var controller=new AbortController();var timeout=setTimeout(function(){controller.abort();},20000);var r;try{r=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(vals),cache:'no-store',signal:controller.signal});}finally{clearTimeout(timeout)}
+      var controller=new AbortController();var timeout=setTimeout(function(){controller.abort();},20000);var r;try{r=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...vals,portalRole:selectedPortal}),cache:'no-store',signal:controller.signal});}finally{clearTimeout(timeout)}
       var d=await r.json().catch(function(){return {};});
       if(!r.ok)throw new Error(d.error||('Server returned HTTP '+r.status));
       var me=await fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'});
@@ -268,4 +268,4 @@ body[data-portal="admin"] .portal-entry,body[data-portal="vendor"] .portal-entry
   },true);
 })();
 </script>
-<script src="/platform.js?v=20261213-fullsize-accounts-2"></script></body></html>
+<script src="/platform.js?v=20261213-role-isolation-3"></script></body></html>
