@@ -206,12 +206,12 @@ async function loadCustomer() {
   {title:'Receiving with recording',html:'<h3>Receiving with recording</h3><p class="muted">After work confirmation, use My Orders to record receipt confirmation and optionally attach a receiving video link.</p>'},
   {title:'Final delivery',html:'<h3>Final delivery</h3><p class="muted">The final delivery stage is confirmed by you after receiving the product. Your order timeline keeps the confirmation history.</p>'}
   ];
-  let step=0, referenceImage='';
+  let step=0, referenceImage='', collected={};
   const body=root.querySelector('#customerStepBody'), label=root.querySelector('#customerStepLabel'), progress=root.querySelector('#customerProgress');
   progress.innerHTML=Array.from({length:15},()=>'<span style="height:5px;background:#eadfe4;border-radius:5px"></span>').join('');
-  function showStep(){body.innerHTML=steps[step].html;label.textContent='Step '+(step+1)+' of 15 · '+steps[step].title;Array.from(progress.children).forEach((n,i)=>n.style.background=i<=step?'#57162e':'#eadfe4');root.querySelector('#customerBack').disabled=step===0;root.querySelector('#customerNext').textContent=step===14?'SUBMIT ORDER REQUEST':'CONTINUE';const file=body.querySelector('#referenceFile');if(file)file.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){message('#customerOrderMsg','Please select an image file.',true);return;}const data=await new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.68));};img.onerror=reject;img.src=url;});referenceImage=data;const preview=body.querySelector('#customerImagePreview');preview.src=data;preview.style.display='block';});}
+  function collectStep(){Object.assign(collected,Object.fromEntries(new FormData(body).entries()));delete collected.referenceFile;}\n  function showStep(){body.innerHTML=steps[step].html;label.textContent='Step '+(step+1)+' of 15 · '+steps[step].title;Array.from(progress.children).forEach((n,i)=>n.style.background=i<=step?'#57162e':'#eadfe4');root.querySelector('#customerBack').disabled=step===0;root.querySelector('#customerNext').textContent=step===14?'SUBMIT ORDER REQUEST':'CONTINUE';const file=body.querySelector('#referenceFile');if(file)file.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){message('#customerOrderMsg','Please select an image file.',true);return;}const data=await new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',.68));};img.onerror=reject;img.src=url;});referenceImage=data;const preview=body.querySelector('#customerImagePreview');preview.src=data;preview.style.display='block';});}
   function validateStep(){const required=body.querySelectorAll('[required]');for(const el of required){if(!el.value){el.reportValidity();return false;}}if(step===0&&!body.querySelector('[name=source]:checked')){message('#customerOrderMsg','Choose upload picture or regular product.',true);return false;}if(step===7&&!body.querySelector('[name=vendorId]').value){message('#customerOrderMsg','Please select one approved tailor.',true);return false;}return true;}
-  root.querySelector('#customerBack').addEventListener('click',()=>{if(step>0){step--;showStep();}});
+  root.querySelector('#customerBack').addEventListener('click',()=>{if(step>0){collectStep();step--;showStep();}});
   root.querySelector('#customerNext').addEventListener('click',async()=>{
     if(!validateStep())return;
     if(step<14){step++;showStep();return;}
@@ -234,12 +234,6 @@ async function loadCustomer() {
     try{await api('/customer/orders/'+encodeURIComponent(id)+'/events',{method:'POST',body:JSON.stringify({eventType:type,note,mediaUrl})});await loadCustomer();root.querySelector('[data-tab="myorders"]').click();}
     catch(error){alert(error.message);btn.disabled=false;}
   });
-} {
-  const [vendors, orders] = await Promise.all([api('/customer/vendors'), api('/customer/orders')]);
-  $('#dashContent').innerHTML = '<section class="card"><span class="eyebrow">DISCOVER</span><h3>Approved tailoring partners</h3>' +
-    table(vendors, [['business_name','Business'],['business_type','Category'],['city','City'],['rating','Rating'],['review_count','Reviews']]) +
-    '</section><section class="card"><span class="eyebrow">YOUR ACTIVITY</span><h3>My orders</h3>' +
-    table(orders, [['id','Order'],['business_name','Partner'],['description','Requirement'],['status','Status'],['amount','Amount']]) + '</section>';
 }
 $('#showForgot')?.addEventListener('click', () => { $('#auth').classList.add('hidden'); $('#forgotPanel').classList.remove('hidden'); });
 $('#backToLogin')?.addEventListener('click', () => { $('#forgotPanel').classList.add('hidden'); $('#auth').classList.remove('hidden'); });
