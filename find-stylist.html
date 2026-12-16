@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Stylist | BRITL</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--burgundy:#5a1834;--deep:#3f1025;--rose:#8b3e5b;--gold:#c5a16a;--ivory:#fbf7f3;--ink:#34232c;--muted:#786b72;--line:#eadfe3}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:14px 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--burgundy);text-decoration:none}button,input,select,textarea{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.brand{font:700 25px 'Playfair Display',serif;color:var(--burgundy)}.brand small{display:block;font:700 12px 'DM Sans';letter-spacing:.5px;line-height:1.3;max-width:240px;color:var(--muted);margin-top:4px}
+.wrap{max-width:900px;margin:26px auto 40px;padding:0 16px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}
+h1.title{font:600 clamp(30px,4.5vw,44px)/1.1 'Playfair Display',serif;margin:8px 0}
+.intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:640px;margin:0}
+.modebar{margin:14px 0 0;padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;background:#fbf1df;color:#725b3c;border:1px solid #e8d7bd}
+.modebar.live{background:#edf4ee;color:#286443;border-color:#cfe3d3}
+.progress{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:20px 0 8px}.progress span{height:5px;border-radius:9px;background:#e8dce0}.progress span.on{background:var(--burgundy)}
+.step-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 28px #3814260b}
+.step{display:none}.step.active{display:block}
+.step h2{font:600 24px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 6px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 14px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.choice{border:1px solid var(--line);border-radius:9px;padding:14px;text-align:left;background:#fffdfa;cursor:pointer;color:var(--ink)}
+.choice strong{display:block;color:var(--burgundy);font:600 16px 'Playfair Display',serif;margin-bottom:4px}.choice small{color:var(--muted);font-size:12px;line-height:1.5}
+.choice.selected{border:2px solid var(--rose);background:#f8eef2}.choice:hover{border-color:var(--rose)}
+.field{display:block;margin:12px 0;font-size:12px;font-weight:700;color:#57464e}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #ddcdd4;border-radius:6px;background:#fff;font-size:13px;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.drop{border:2px dashed #cdb3be;border-radius:10px;background:#faf3f5;padding:22px;text-align:center;cursor:pointer;display:block}
+.drop input{display:none}.drop b{display:block;color:var(--burgundy)}.drop small{color:var(--muted)}
+.preview{max-width:200px;max-height:200px;object-fit:cover;border-radius:8px;display:none;margin:12px auto 0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d8c8cf;cursor:pointer;padding:0}
+.sw.selected{box-shadow:0 0 0 3px var(--burgundy)}
+.scale{display:flex;align-items:center;gap:12px;margin-top:10px}.scale input{flex:1;accent-color:var(--burgundy)}
+.scale-bar{height:14px;border-radius:7px;margin-top:6px}
+.chip-out{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700}.chip-out i{width:26px;height:26px;border-radius:6px;border:1px solid #d8c8cf}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--burgundy);background:var(--burgundy);color:#fff;padding:12px 18px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;display:inline-block}
+.btn:hover{background:var(--deep);color:#fff}.btn.alt{background:#fff;color:var(--burgundy);border-color:#d8c2cb}.btn.alt:hover{background:#f7edf1;color:var(--burgundy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:8px 12px;font-size:12px}
+.notice{background:#f4ecee;border:1px solid #e8d7bd;color:#725b3c;padding:11px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:14px}
+.err{color:#a43b32;font-size:12px;min-height:16px;margin:8px 0 0}
+.shop{border:1px solid var(--line);border-radius:10px;padding:16px;margin:10px 0;background:#fff;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.shop.selected{border:2px solid var(--rose);background:#f8eef2}
+.shop h3{margin:0 0 3px;font:600 19px 'Playfair Display',serif;color:var(--burgundy)}
+.shop p{margin:2px 0;font-size:12px;color:var(--muted)}
+.stars{color:#b8893a;font-weight:700;font-size:12px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.6px;font-weight:700;padding:3px 8px;border-radius:20px;background:#f3e8ed;color:var(--burgundy);margin-right:5px}
+.tag.gold{background:#fbf1df;color:#8b5b13}.tag.demo{background:#eee;color:#666}.tag.ok{background:#edf4ee;color:#286443}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input,.toolbar select{flex:1;min-width:150px;padding:10px;border:1px solid #ddcdd4;border-radius:6px}
+.sec-title{font:600 15px 'Playfair Display',serif;color:var(--burgundy);margin:18px 0 4px}
+.chat{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.chat-log{height:190px;overflow:auto;padding:10px;background:#fbf7f9;font-size:12px}
+.msg{margin:5px 0;padding:7px 10px;border-radius:10px;max-width:80%;line-height:1.5;word-wrap:break-word}.msg.me{background:var(--burgundy);color:#fff;margin-left:auto}.msg.them{background:#fff;border:1px solid var(--line)}
+.chat-in{display:flex;border-top:1px solid var(--line)}.chat-in input{flex:1;border:0;padding:11px;outline:none}.chat-in button{border:0;background:var(--burgundy);color:#fff;padding:0 16px;cursor:pointer}
+.contact-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.table td{padding:8px 4px;border-bottom:1px solid var(--line)}.table td:last-child{text-align:right}.table tr.total td{font-weight:700;font-size:15px;color:var(--burgundy);border-bottom:0}
+.summary{background:#fffdfa;border:1px solid var(--line);padding:13px;border-radius:8px;line-height:1.8;font-size:12px;white-space:pre-wrap}
+.track{display:flex;gap:0;margin:16px 0;flex-wrap:wrap}.track div{flex:1;min-width:110px;text-align:center;font-size:12px;font-weight:700;color:#a99aa1;padding-top:26px;position:relative}
+.track div:before{content:'';position:absolute;top:6px;left:0;right:0;height:3px;background:#e8dce0}.track div:after{content:'';position:absolute;top:0;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:#e8dce0}
+.track div.done{color:var(--burgundy)}.track div.done:before,.track div.done:after{background:var(--burgundy)}
+.panel{border:1px dashed #cdb3be;border-radius:10px;padding:14px;margin-top:14px;background:#fffafb}
+.quote{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;background:#fffdfa}
+video{width:100%;max-height:320px;border-radius:8px;background:#000;margin-top:8px}
+[hidden]{display:none!important}
+.sec-title small{font-size:12px}
+@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}.shop{grid-template-columns:1fr}.actions .btn{flex:1}.progress{gap:3px}}
+.embed .top,.embed .eyebrow,.embed h1.title,.embed .intro{display:none}.embed .wrap{margin-top:8px}.embed body{background:transparent}
+</style></head><body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+<header class="top"><a class="brand" href="/">BRITL<small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a><a href="/" style="font-size:12px;font-weight:700">← Back to website</a></header>
+<main class="wrap">
+<div class="eyebrow">MEET THE MAKERS</div><h1 class="title">Find stylist</h1>
+<p class="intro">Choose your product, share your fabric, give your measurements and pick a tailor — all in one flow, from first idea to doorstep delivery.</p>
+<div class="modebar" id="modebar">Checking your account…</div>
+<div class="progress" id="progress"></div>
+<div class="step-label"><span id="stepName"></span><span id="stepPct"></span></div>
+<div class="card" id="wizard">
+
+<section class="step" data-title="Product & fabric photo"><h2>Select your product</h2>
+<p class="sub">Choose what you want stitched, then upload a photo of your cloth / fabric piece.</p>
+<div class="choices" id="productChoices"></div>
+<label class="drop"><input type="file" id="clothPhoto" accept="image/*"><b>📷 Upload your cloth / fabric image</b><small>JPG or PNG · tap to choose</small><img id="clothPreview" class="preview" alt="Cloth preview"></label>
+<p class="err" id="err0"></p></section>
+
+<section class="step" data-title="Gender"><h2>Who is it for?</h2>
+<div class="choices" id="genderChoices"></div><p class="err" id="err1"></p></section>
+
+<section class="step" data-title="Age"><h2>Enter age</h2>
+<label class="field">Age of the person (years)<input id="ageInput" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="e.g. 28"></label><p class="err" id="err2"></p></section>
+
+<section class="step" data-title="Measurements"><h2>Measurements</h2>
+<p class="sub">Enter in inches. Fill what applies — your tailor can confirm the rest on a call.</p>
+<div class="grid grid3">
+<label class="field">Chest / bust<input data-m="chest" type="number" min="0" step=".5"></label>
+<label class="field">Waist<input data-m="waist" type="number" min="0" step=".5"></label>
+<label class="field">Hip<input data-m="hip" type="number" min="0" step=".5"></label>
+<label class="field">Shoulder<input data-m="shoulder" type="number" min="0" step=".5"></label>
+<label class="field">Length<input data-m="length" type="number" min="0" step=".5"></label>
+<label class="field">Sleeve<input data-m="sleeve" type="number" min="0" step=".5"></label></div>
+<div class="sec-title">How will measurements be taken?</div>
+<div class="choices" id="mModeChoices"></div>
+<div class="notice" id="mModeNote" hidden></div>
+<p class="err" id="err3"></p></section>
+
+<section class="step" data-title="Fabric type & colour"><h2>Fabric type & colour</h2>
+<label class="field">Fabric type<select id="fabricType"><option value="">Choose fabric</option><option>Cotton</option><option>Silk</option><option>Pure silk / Kanchipuram</option><option>Georgette</option><option>Chiffon</option><option>Linen</option><option>Velvet</option><option>Crepe</option><option>Satin</option><option>Net / lace</option><option>Denim</option><option>Wool blend</option><option>Other / not sure</option></select></label>
+<div class="sec-title">Colour</div><div class="swatches" id="swatches"></div>
+<div class="sec-title">Shade scale <small style="font-weight:400;color:var(--muted)">(light → dark)</small></div>
+<div class="scale"><span style="font-size:12px">Light</span><input type="range" id="shade" min="1" max="9" value="5"><span style="font-size:12px">Dark</span></div>
+<div class="scale-bar" id="scaleBar"></div>
+<div class="chip-out"><i id="chipSw"></i><span id="chipTxt">Pick a colour</span></div>
+<p class="err" id="err4"></p></section>
+
+<section class="step" data-title="Fabric handling"><h2>How will the fabric reach the tailor?</h2>
+<div class="choices" id="handlingChoices"></div>
+<label class="field" id="addrWrap" hidden>Pickup address & preferred pickup time<textarea id="pickupAddr" placeholder="House no, street, area, city, PIN · preferred time slot"></textarea></label>
+<div class="notice" id="handlingNote" hidden></div>
+<p class="err" id="err5"></p></section>
+
+<section class="step" data-title="Specifications & instructions"><h2>Specifications, comments & instructions</h2>
+<p class="sub">Tell the tailor anything you want — neckline, sleeves, lining, embroidery, buttons, deadline, special notes.</p>
+<div class="grid"><label class="field">Neckline / collar<input id="neck" placeholder="e.g. boat neck"></label><label class="field">Sleeves<input id="sleeves" placeholder="e.g. elbow length, puff"></label>
+<label class="field">Lining / padding<select id="lining"><option>No preference</option><option>With lining</option><option>Without lining</option><option>With padding</option></select></label>
+<label class="field">Needed by (date)<input id="needBy" type="date"></label></div>
+<label class="field">Comments<textarea id="comments" placeholder="Anything else you want…"></textarea></label>
+<label class="field">Specific instructions for the tailor<textarea id="instr" placeholder="e.g. match the sleeve length of my reference photo, call before cutting the fabric…"></textarea></label>
+<label class="field">Reference design photo (optional)<input type="file" id="refPhoto" accept="image/*"></label>
+<label class="field">Delivery address<textarea id="delAddr" placeholder="House no, street, area"></textarea></label>
+<div class="grid"><label class="field">City<input id="delCity" placeholder="e.g. Hyderabad" autocomplete="address-level2"></label><label class="field">PIN code<input id="delPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" autocomplete="postal-code"></label></div><p class="sub">Tailors serve only certain PIN codes, so we show the ones that deliver to yours.</p>
+<p class="err" id="err6"></p></section>
+
+<section class="step" data-title="Tailor preference"><h2>How should we find your tailor?</h2>
+<div class="choices" id="prefChoices"></div>
+<label class="field" id="prefNameWrap" hidden>Tailor / boutique name<input id="prefName" placeholder="Name of the tailor or brand you want"></label>
+<p class="err" id="err7"></p></section>
+
+<section class="step" data-title="Select your tailor"><h2 id="shopHead">Tailors for you</h2>
+<p class="sub" id="shopSub">Ranked by rating for your product.</p>
+<div class="toolbar"><input id="shopSearch" placeholder="Search shop / brand name…"><select id="shopSort"><option value="rating">Top rated</option><option value="price">Lowest price</option><option value="fast">Fastest</option></select><select id="shopCity"><option value="">All cities</option></select></div>
+<div id="shopList"></div>
+<div class="notice" id="shopNote"></div>
+<p class="err" id="err8"></p></section>
+
+<section class="step" data-title="Discuss & add-ons"><h2>Discuss with your tailor & choose add-ons</h2>
+<p class="sub" id="discussWith"></p>
+<div class="contact-row"><button class="btn alt sm" type="button" id="callBtn">📞 Call tailor</button><a class="btn sm" id="videoBtn" target="_blank" rel="noopener">🎥 Start video call</a></div>
+<div class="chat"><div class="chat-log" id="chatLog"></div><div class="chat-in"><input id="chatIn" placeholder="Type a message to your tailor…" maxlength="1000"><button type="button" id="chatSend">Send</button></div></div>
+<div class="sec-title">Add-on: faster delivery</div>
+<div class="choices" id="speedChoices"></div>
+<div class="sec-title">Add-on: customizations</div>
+<label class="field" id="custNotesWrap">Extra customization you want (tailor will price it)<textarea id="custNotes" placeholder="e.g. hand embroidery on the neckline, tassels, extra lining…"></textarea></label>
+<div id="demoCustom"><label class="field">Customization charge agreed with tailor (₹)<input id="customCharge" type="number" min="0" step="50" value="0"></label></div>
+<p class="err" id="err9"></p></section>
+
+<section class="step" data-title="Checkout & bill"><h2>Checkout</h2>
+<div class="summary" id="summary"></div>
+<div id="demoContact"><div class="grid"><label class="field">Your name<input id="custName"></label><label class="field">Mobile number<input id="custPhone" type="tel"></label></div></div>
+<div class="sec-title">Bill</div>
+<table class="table" id="bill"></table>
+<div class="quote" id="quoteBox" hidden></div>
+<div class="sec-title">Payment type</div>
+<div class="choices" id="payChoices"></div>
+<div class="notice">BRITL does not collect money on this page yet. Your choice is recorded and you pay the tailor as agreed. The order starts once you approve the quotation.</div>
+<p class="err" id="err10"></p></section>
+
+<section class="step" data-title="Order confirmed & tracking"><h2>Order confirmed ✓</h2>
+<div id="trackView">
+<p class="sub" id="orderLine"></p>
+<div class="contact-row"><a class="btn alt sm" id="waBtn" target="_blank" rel="noopener">💬 Track on WhatsApp</a></div>
+<div class="track" id="track"></div>
+<div id="videoBox" hidden><div class="sec-title">📦 Packing video from your tailor</div><video id="packVideo" controls preload="metadata"></video><p class="sub">Stored privately on BRITL — visible only to you, your tailor and BRITL. Watch it, then confirm so the tailor can dispatch.</p><p class="notice" id="autoNote" hidden></p></div>
+<div id="liveActions" hidden><button class="btn" id="confirmPacking" type="button" hidden>✔ Packing looks good — confirm</button> <button class="btn" id="confirmReceived" type="button" hidden>✔ I received my order</button> <a class="btn alt" href="/customer">Open my orders ↗</a></div>
+<div class="panel" id="demoPanel"><b>Tailor view (demo)</b><p class="sub">In the live platform the tailor does these steps from the vendor portal.</p>
+<div class="contact-row"><button class="btn alt sm" id="tStitch" type="button">▶ Start stitching</button>
+<label class="btn alt sm" style="margin:0">⬆ Upload packing video<input type="file" id="packFile" accept="video/*" hidden></label>
+<button class="btn alt sm" id="tConfirm" type="button" disabled>👍 Customer confirms video</button>
+<button class="btn alt sm" id="tShip" type="button" disabled>🚚 Dispatch package</button>
+<button class="btn alt sm" id="tDeliver" type="button" disabled>✔ Mark delivered</button></div></div>
+</div></section>
+
+<div class="actions"><button type="button" class="btn alt" id="back">BACK</button><button type="button" class="btn" id="next">CONTINUE</button></div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opt={}){const r=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed ('+r.status+')');return d}
+function resizeImage(file,max,q){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('Could not read the image'));img.src=u})}
+
+const PRODUCTS=[['Blouse','Designer / bridal'],['Saree & ethnic wear','Fall, pico, stitching'],['Lehenga','Bridal & festive'],['Kurta / salwar','Sets & dupattas'],['Shirt / trousers','Formal & casual'],['Suit / sherwani','Occasion menswear'],['Dress / western','Custom fit'],['Kidswear','Frocks, kurtas'],['Alteration','Resize & repair']];
+const GENDERS=['Women','Men','Boys','Girls','Unisex'];
+const AGES=['Infant (0–2)','Child (3–12)','Teen (13–19)','Adult (20–59)','Senior (60+)'];
+const COLORS=[['Red',0],['Maroon',340],['Orange',24],['Yellow',48],['Green',130],['Teal',175],['Blue',215],['Navy',230],['Purple',280],['Pink',325],['Brown',25],['Grey',0,0],['Black',0,-1],['White',0,-2]];
+const HANDLING=[['Fabric pickup & drop','Our partner collects your fabric and delivers the stitched outfit.'],['Tailor buys fabric','Tailor sources fabric as per your type, colour & budget.'],['I will send / hand over','You courier or drop the fabric yourself.']];
+const SPEEDS=[['standard','Standard','10–14 days',0],['fast','Fast','6–8 days',400],['express','Express','3–4 days',900]];
+const BASE={'Blouse':800,'Saree & ethnic wear':400,'Lehenga':3500,'Kurta / salwar':1200,'Shirt / trousers':900,'Suit / sherwani':4500,'Dress / western':1800,'Kidswear':600,'Alteration':250};
+const SHOPS=[
+{n:'Ananya Rao Boutique',c:'Hyderabad',r:4.8,rv:212,sp:['Blouse','Saree & ethnic wear','Lehenga'],m:1.0,d:10,known:true},
+{n:'Meera Shah Couture',c:'Hyderabad',r:4.9,rv:340,sp:['Lehenga','Suit / sherwani','Dress / western'],m:1.5,d:14,known:true},
+{n:'Rahul Kumar Tailors',c:'Bengaluru',r:4.6,rv:156,sp:['Shirt / trousers','Suit / sherwani','Alteration'],m:.9,d:7},
+{n:'Little Stitches',c:'Hyderabad',r:4.7,rv:98,sp:['Kidswear','Dress / western'],m:.8,d:6},
+{n:'Kala Ethnic Studio',c:'Chennai',r:4.5,rv:124,sp:['Kurta / salwar','Blouse','Saree & ethnic wear'],m:.95,d:9},
+{n:'Royal Sherwani House',c:'Hyderabad',r:4.4,rv:77,sp:['Suit / sherwani','Shirt / trousers'],m:1.3,d:12,known:true}];
+
+// LIVE = signed-in customer talking to the real platform API. Otherwise a clearly labelled demo.
+let LIVE=false,USER=null,shops=SHOPS;
+const S={product:'',gender:'',age:'',color:null,shade:5,handling:'',speed:0,shop:null,order:null,pack:null,clothImg:'',refImg:''};
+let cur=0,poll=null,lastMsg=0,AUTO_DAYS=3;
+const STEPS=[...document.querySelectorAll('.step')];
+const prog=$('#progress');STEPS.forEach(()=>prog.appendChild(document.createElement('span')));
+
+function choiceGroup(el,items,key,cb){items.forEach(it=>{const [t,d]=Array.isArray(it)?it:[it,''];const b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML='<strong>'+esc(t)+'</strong>'+(d?'<small>'+esc(d)+'</small>':'');b.onclick=()=>{S[key]=t;[...el.children].forEach(x=>x.classList.toggle('selected',x===b));cb&&cb(t)};el.appendChild(b)})}
+choiceGroup($('#productChoices'),PRODUCTS,'product');
+choiceGroup($('#genderChoices'),GENDERS,'gender');
+$('#ageInput').addEventListener('input',e=>{S.age=e.target.value.trim()});
+choiceGroup($('#handlingChoices'),HANDLING,'handling',t=>{$('#addrWrap').hidden=t!=='Fabric pickup & drop';const n=$('#handlingNote');n.hidden=false;n.textContent=t==='Fabric pickup & drop'?'Your tailor will include the pickup & drop charge in the quotation.':t==='Tailor buys fabric'?'Tailor will confirm fabric cost in chat before you agree.':'Please send fabric within 3 days of confirming the order.'});
+
+$('#clothPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){e.target.value='';return}const i=$('#clothPreview');i.src=URL.createObjectURL(f);i.style.display='block';try{S.clothImg=await resizeImage(f,800,.6)}catch(x){S.clothImg=''}};
+$('#refPhoto').onchange=async e=>{const f=e.target.files[0];S.refImg='';if(f&&f.type.startsWith('image/'))try{S.refImg=await resizeImage(f,800,.6)}catch(x){}};
+
+// colours
+function hsl(c,shade){const [,h,sp]=c;if(sp===-2)return 'hsl(0 0% '+(100-shade*2)+'%)';if(sp===-1)return 'hsl(0 0% '+(shade*3)+'%)';return 'hsl('+h+' '+(sp===0?0:70)+'% '+(88-(shade-1)*9)+'%)'}
+const shadeName=s=>['Very light','Light','Soft','Medium-light','Medium','Medium-deep','Deep','Rich','Very dark'][s-1];
+COLORS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='sw';b.title=c[0];b.style.background=hsl(c,5);b.onclick=()=>{S.color=c;[...$('#swatches').children].forEach(x=>x.classList.toggle('selected',x===b));paintColor()};$('#swatches').appendChild(b)});
+function paintColor(){const sh=+$('#shade').value;S.shade=sh;if(S.color){$('#scaleBar').style.background='linear-gradient(90deg,'+[1,3,5,7,9].map(s=>hsl(S.color,s)).join(',')+')';$('#chipSw').style.background=hsl(S.color,sh);$('#chipTxt').textContent=S.color[0]+' · '+shadeName(sh)+' (shade '+sh+' of 9)'}}
+$('#shade').oninput=paintColor;
+
+// tailors
+const price=s=>s.live?null:Math.round((BASE[S.product]||1000)*s.m/10)*10;
+function fillCities(){const sel=$('#shopCity');sel.length=1;[...new Set(shops.map(s=>s.c).filter(Boolean))].forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)})}
+function renderShops(){const q=$('#shopSearch').value.toLowerCase(),city=$('#shopCity').value,sort=$('#shopSort').value;
+const myPin=$('#delPin').value.trim(),serves=s=>!myPin||!s.pins||!s.pins.length||s.pins.includes(myPin);
+let list=shops.filter(s=>(!q||s.n.toLowerCase().includes(q))&&(!city||s.c===city)&&serves(s));
+const match=s=>s.sp.some(x=>x.toLowerCase().includes(S.product.split(' ')[0].toLowerCase()))?1:0;
+list.sort((a,b)=>match(b)-match(a)||(sort==='price'&&!LIVE?price(a)-price(b):sort==='fast'&&!LIVE?a.d-b.d:b.r-a.r));
+if(S.pref==='Suggest'&&!q&&!city){const m=list.filter(match);list=(m.length?m:list).slice(0,3)}
+const box=$('#shopList');box.innerHTML='';if(!list.length)box.innerHTML='<p class="sub">'+(myPin?'No tailor delivers to PIN '+esc(myPin)+' yet. Try another search or change your PIN code on the earlier step.':LIVE?'No approved tailors are available yet.':'No shops match. Try another search.')+'</p>';
+list.forEach((s,i)=>{const d=document.createElement('div'),sel=S.shop&&S.shop.n===s.n;d.className='shop'+(sel?' selected':'');
+const rating=s.r>0?'<p class="stars">★ '+s.r+' <span style="color:var(--muted);font-weight:400">('+s.rv+' reviews)</span></p>':'<p class="stars" style="color:var(--muted)">New partner · no reviews yet</p>';
+d.innerHTML='<div><h3>'+esc(s.n)+'</h3><p>'+(i<3&&match(s)&&!q?'<span class="tag gold">BRITL SUGGESTS</span>':'')+(s.known?'<span class="tag">WELL-KNOWN BRAND</span>':'')+(LIVE?'<span class="tag ok">VERIFIED PARTNER</span>':'<span class="tag demo">SAMPLE</span>')+'</p>'+rating+'<p>📍 '+esc(s.c)+' · '+esc(s.sp.join(', '))+'</p><p>'+(LIVE?'Quotation after you discuss with the tailor':'From ₹'+price(s)+' · ~'+s.d+' days')+'</p></div><button type="button" class="btn sm">'+(sel?'Selected ✓':'Select')+'</button>';
+d.querySelector('button').onclick=()=>{S.shop=s;renderShops()};box.appendChild(d)})}
+['input','change'].forEach(ev=>['#shopSearch','#shopSort','#shopCity'].forEach(id=>$(id).addEventListener(ev,renderShops)));
+
+// speed + bill
+choiceGroup($('#speedChoices'),SPEEDS.map(s=>[s[1]+(LIVE?'':(s[3]?' (+₹'+s[3]+')':' (free)')),s[2]]),'speedLabel',async()=>{S.speed=[...$('#speedChoices').children].findIndex(x=>x.classList.contains('selected'));if(LIVE&&S.order){try{await api('/customer/orders/'+S.order.id+'/preferences',{method:'POST',body:JSON.stringify({speed:SPEEDS[S.speed][0]})})}catch(e){}}bill()});
+$('#speedChoices').children[0].classList.add('selected');
+$('#customCharge').oninput=bill;
+choiceGroup($('#mModeChoices'),[['Self-measured','I will enter my own measurements'],['Guided','Tailor guides me step by step in chat'],['Video call','Measure live on a video call with the tailor']],'mmode',t=>{const n=$('#mModeNote');n.hidden=t==='Self-measured';n.textContent='After you choose your tailor you can open chat or start a video call to take measurements together. Entering measurements here is optional.'});
+choiceGroup($('#prefChoices'),[['All','Show every approved tailor'],['Specific','I know which tailor / boutique I want'],['Suggest','Let BRITL suggest the best matches']],'pref',t=>{$('#prefNameWrap').hidden=t!=='Specific'});
+const PAYS=[['pay_after_approval','Pay after quotation approval','Pay the tailor directly once you approve the quotation.'],['advance_balance','Advance now, balance on delivery','Agree the advance amount with the tailor.'],['cash_on_delivery','Cash on delivery','Pay when the order reaches you.'],['full_before_dispatch','Full payment before dispatch','Pay in full after you confirm the packing video.']];
+choiceGroup($('#payChoices'),PAYS.map(p=>[p[1],p[2]]),'payLabel',t=>{S.payKey=PAYS.find(p=>p[1]===t)[0]});
+function totals(){const base=S.shop?price(S.shop)||0:0,fast=SPEEDS[S.speed][3],cust=+$('#customCharge').value||0,pick=S.handling==='Fabric pickup & drop'?120:0;return{base,fast,cust,pick,total:base+fast+cust+pick}}
+function bill(){if(LIVE){$('#bill').innerHTML='';return}const t=totals();$('#bill').innerHTML='<tr><td>Stitching (est. for '+esc(S.product)+')</td><td>₹'+t.base+'</td></tr><tr><td>Delivery speed: '+SPEEDS[S.speed][1]+'</td><td>₹'+t.fast+'</td></tr><tr><td>Customization charges</td><td>₹'+t.cust+'</td></tr>'+(t.pick?'<tr><td>Fabric pickup & drop</td><td>₹'+t.pick+'</td></tr>':'')+'<tr class="total"><td>Total</td><td>₹'+t.total+'</td></tr>'}
+
+// chat
+function addMsg(t,me,who){const m=document.createElement('div');m.className='msg '+(me?'me':'them');m.textContent=(who&&!me?who+': ':'')+t;$('#chatLog').appendChild(m);$('#chatLog').scrollTop=1e5}
+async function pullMessages(){if(!LIVE||!S.order)return;try{const rows=await api('/orders/'+S.order.id+'/messages?after='+lastMsg);rows.forEach(m=>{lastMsg=Math.max(lastMsg,+m.id);addMsg(m.body,m.sender_role==='customer',m.sender_name)})}catch(e){}}
+async function send(){const v=$('#chatIn').value.trim();if(!v)return;$('#chatIn').value='';
+if(LIVE){try{await api('/orders/'+S.order.id+'/messages',{method:'POST',body:JSON.stringify({body:v})});await pullMessages()}catch(e){addMsg('⚠ '+e.message,false)}return}
+addMsg(v,true);setTimeout(()=>addMsg('(Demo) Thanks! '+S.shop.n+' will reply here once live chat is connected.',false),700)}
+$('#chatSend').onclick=send;$('#chatIn').onkeydown=e=>{if(e.key==='Enter')send()};
+$('#callBtn').onclick=async()=>{if(!LIVE){addMsg('📞 Phone call requested (demo).',true);return}
+try{const c=await api('/orders/'+S.order.id+'/call');if(c.phone)location.href='tel:'+c.phone.replace(/[^\d+]/g,'');else addMsg('⚠ The tailor has not shared a phone number. Use chat or video call.',false)}catch(e){addMsg('⚠ '+e.message,false)}};
+
+// quote (live)
+function paintQuote(o){const box=$('#quoteBox');if(!LIVE||!o){box.hidden=true;return}const q=(o.details||{}).quote;box.hidden=false;
+if(!q){box.innerHTML='<b>Quotation</b><p class="sub">Waiting for your tailor to share the quotation after your discussion. You can keep chatting above.</p>';return}
+box.innerHTML='<b>Tailor\'s quotation</b><table class="table"><tr><td>Stitching</td><td>₹'+q.base+'</td></tr><tr><td>Delivery speed charge</td><td>₹'+q.fast+'</td></tr><tr><td>Customization</td><td>₹'+q.custom+'</td></tr>'+(q.pickup?'<tr><td>Pickup & drop</td><td>₹'+q.pickup+'</td></tr>':'')+'<tr class="total"><td>Total</td><td>₹'+q.total+'</td></tr></table>'+(q.deliveryDays?'<p class="sub">Estimated delivery: '+q.deliveryDays+' days</p>':'')+(q.approved?'<p class="tag ok">YOU APPROVED THIS QUOTATION ✓</p>':'<button class="btn" id="approveQ" type="button">Approve ₹'+q.total+' & continue</button>');
+const b=$('#approveQ');if(b)b.onclick=async()=>{b.disabled=true;try{await api('/customer/orders/'+S.order.id+'/approve-quote',{method:'POST',body:JSON.stringify({total:q.total})});await refreshOrder()}catch(e){err(10,e.message);b.disabled=false}}}
+async function fetchOrder(){const all=await api('/customer/orders');return all.find(x=>String(x.id)===String(S.order.id))}
+async function refreshOrder(){if(!LIVE||!S.order)return;try{const o=await fetchOrder();if(!o)return;S.order=o;if(cur===10)paintQuote(o);if(cur===11)paintLiveTrack(o)}catch(e){}}
+function startCheckout(){$('#summary').textContent=summary();$('#demoContact').hidden=LIVE;$('#bill').hidden=LIVE;if(LIVE)paintQuote(S.order);else bill()}
+
+function startDiscuss(){$('#discussWith').textContent=LIVE?'Your request has been sent to '+S.shop.n+'. Chat, call or video-call them to agree on the design, delivery speed and any customization charges — then approve their quotation.':'Chat, call or video-call '+S.shop.n+' to agree on the design, fast-delivery option and customization charges.';
+$('#chatLog').innerHTML='';lastMsg=0;$('#demoCustom').hidden=LIVE;
+if(LIVE){api('/orders/'+S.order.id+'/call').then(c=>$('#videoBtn').href=c.videoUrl).catch(()=>{});addMsg('Request sent. Say hello to your tailor 👋',false);pullMessages();paintQuote(S.order);clearInterval(poll);poll=setInterval(()=>{pullMessages();refreshOrder()},5000)}
+else{$('#videoBtn').href='https://meet.jit.si/BRITL-'+S.shop.n.replace(/[^A-Za-z0-9]/g,'')+'-'+Math.random().toString(36).slice(2,7);addMsg('Hi! I\'m interested in a '+S.product+'. Let\'s discuss details.',true);bill()}}
+
+// summary / details
+const measuresObj=()=>Object.fromEntries([...document.querySelectorAll('[data-m]')].filter(i=>i.value).map(i=>[i.dataset.m,i.value]));
+const measures=()=>Object.entries(measuresObj()).map(([k,v])=>k+' '+v+'″').join(', ')||'Not provided';
+const colourText=()=>S.color[0]+' ('+shadeName(S.shade)+', shade '+S.shade+'/9)';
+function summary(){const lines=['Product: '+S.product,'Cloth photo: '+($('#clothPhoto').files[0]?.name||'Not attached'),'For: '+S.gender+' · age '+S.age,'Measurements: '+measures(),'Measurement method: '+S.mmode,'Fabric: '+$('#fabricType').value+' · '+colourText(),'Fabric handling: '+S.handling,$('#pickupAddr').value&&'Pickup: '+$('#pickupAddr').value,['Neckline: '+$('#neck').value,'Sleeves: '+$('#sleeves').value,'Lining: '+$('#lining').value].join(' · '),$('#needBy').value&&'Needed by: '+$('#needBy').value,$('#comments').value&&'Comments: '+$('#comments').value,$('#instr').value&&'Instructions: '+$('#instr').value,$('#delAddr').value&&'Deliver to: '+[$('#delAddr').value,$('#delCity').value,$('#delPin').value].filter(Boolean).join(', '),'Tailor: '+S.shop.n+' ('+S.shop.c+')','Delivery speed: '+SPEEDS[S.speed][1]+' ('+SPEEDS[S.speed][2]+')',$('#custNotes').value.trim()&&'Customization: '+$('#custNotes').value.trim()];
+if(!LIVE)lines.push('Total: ₹'+totals().total);return lines.filter(Boolean).join('\n')}
+function orderDetails(){const spec=['Neckline: '+$('#neck').value,'Sleeves: '+$('#sleeves').value,'Lining: '+$('#lining').value,$('#needBy').value&&'Needed by '+$('#needBy').value,$('#instr').value.trim()&&'Instructions: '+$('#instr').value.trim()].filter(Boolean).join(' · ');
+return{source:'Upload picture',category:S.product,gender:S.gender,age:S.age,...measuresObj(),measurementHelp:S.mmode,instructions:$('#instr').value.trim(),fabric:$('#fabricType').value,colour:colourText(),colourName:S.color[0],colourShade:S.shade,
+fabricHandover:S.handling,handoverNotes:$('#pickupAddr').value.trim(),specifications:spec,comments:$('#comments').value.trim(),deliveryAddress:[$('#delAddr').value.trim(),$('#delCity').value.trim(),$('#delPin').value.trim()].filter(Boolean).join(', '),deliveryCity:$('#delCity').value.trim(),deliveryPin:$('#delPin').value.trim(),speed:SPEEDS[S.speed][0],
+selectionPreference:S.pref+(S.pref==='Specific'&&$('#prefName').value.trim()?' — '+$('#prefName').value.trim():''),paymentPreference:'Request quotation first; pay after approval',clothImage:S.clothImg,referenceImage:S.refImg,findStylistFlow:true,persona:S.persona||'',suggestedStyle:S.suggested||''}}
+
+// tracking
+const STAGES=['Order placed','Stitching','Packed (video)','You confirm video','Dispatched','Delivered'];
+const stageOf={requested:0,accepted:0,in_progress:1,ready_for_review:1,packed:2,confirmed:3,dispatched:4,received:4,delivered:5};
+function drawTrack(n){$('#track').innerHTML=STAGES.map((s,i)=>'<div class="'+(i<=n?'done':'')+'">'+s+'</div>').join('')}
+function paintTrack(){const n=S.order.stage;drawTrack(n);$('#tStitch').disabled=n!==0;$('#tConfirm').disabled=n!==2;$('#tShip').disabled=n!==3;$('#tDeliver').disabled=n!==4;$('#videoBox').hidden=!S.pack}
+function paintLiveTrack(o){const st=o.status;if(st==='cancelled'){$('#track').innerHTML='<p class="err">This order was cancelled.</p>';return}
+drawTrack(stageOf[st]??0);const hasVideo=(o.events||[]).some(e=>e.event_type==='packing_video');$('#videoBox').hidden=!hasVideo;const v=$('#packVideo');if(hasVideo&&!v.getAttribute('src'))v.src='/api/orders/'+o.id+'/packing-video';
+$('#confirmPacking').hidden=st!=='packed'&&st!=='ready_for_review';
+const pk=[...(o.events||[])].reverse().find(e=>e.event_type==='packed'),an=$('#autoNote');an.hidden=!(st==='packed'&&pk);if(!an.hidden){const when=new Date(new Date(pk.created_at).getTime()+AUTO_DAYS*864e5);an.textContent='Please confirm the packing video. If we do not hear from you, it is confirmed automatically on '+when.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+' ('+AUTO_DAYS+' days after packing) and your tailor will dispatch.'}
+const sys=[...(o.events||[])].find(e=>e.actor_role==='system');if(sys&&st!=='packed'){an.hidden=false;an.textContent='Packing video was auto-confirmed because there was no response within '+AUTO_DAYS+' days.'}$('#confirmReceived').hidden=!['dispatched','received'].includes(st)}
+$('#tStitch').onclick=()=>{S.order.stage=1;paintTrack()};
+$('#packFile').onchange=e=>{const f=e.target.files[0];if(!f||S.order.stage<1){if(f)alert('Start stitching first.');return}S.pack=URL.createObjectURL(f);$('#packVideo').src=S.pack;S.order.stage=2;paintTrack()};
+$('#tConfirm').onclick=()=>{S.order.stage=3;paintTrack()};
+$('#tShip').onclick=()=>{S.order.stage=4;paintTrack()};
+$('#tDeliver').onclick=()=>{S.order.stage=5;paintTrack()};
+const sendEvent=async(eventType,note)=>{try{await api('/customer/orders/'+S.order.id+'/events',{method:'POST',body:JSON.stringify({eventType,note})});await refreshOrder()}catch(e){alert(e.message)}};
+$('#confirmPacking').onclick=()=>sendEvent('review_confirmed','Customer confirmed the packing video');
+$('#confirmReceived').onclick=()=>sendEvent('delivery_confirmed','Customer confirmed receipt');
+
+// navigation
+// 0 product · 1 gender · 2 age · 3 measurements · 4 fabric · 5 handling · 6 specs · 7 tailor preference · 8 choose tailor · 9 discuss + add-ons · 10 checkout · 11 confirmed + tracking
+function err(i,m){$('#err'+i).textContent=m||'';return !m}
+function validate(){switch(cur){
+case 0:return err(0,!S.product?'Please select a product.':!$('#clothPhoto').files[0]?'Please upload your cloth / fabric image.':'');
+case 1:return err(1,!S.gender?'Please select gender.':'');
+case 2:return err(2,!/^\d{1,3}$/.test(S.age)||+S.age>120?'Please enter a valid age in years (0–120).':'');
+case 3:return err(3,!S.mmode?'Choose how measurements will be taken.':S.mmode==='Self-measured'&&!Object.keys(measuresObj()).length?'Enter at least one measurement, or choose Guided / Video call.':'');
+case 4:return err(4,!$('#fabricType').value?'Choose fabric type.':!S.color?'Choose a colour.':'');
+case 5:return err(5,!S.handling?'Choose how fabric reaches the tailor.':S.handling==='Fabric pickup & drop'&&!$('#pickupAddr').value.trim()?'Enter pickup address.':'');
+case 6:{const pin=$('#delPin').value.trim(),city=$('#delCity').value.trim(),a=$('#delAddr').value.trim(),any=LIVE||a||city||pin;return err(6,any&&!a?'Enter your delivery address.':any&&!city?'Enter your city.':any&&!/^[1-9]\d{5}$/.test(pin)?'Enter a valid 6-digit PIN code.':'')}
+case 7:return err(7,!S.pref?'Choose how we should find your tailor.':S.pref==='Specific'&&!$('#prefName').value.trim()?'Enter the tailor / boutique name.':'');
+case 8:return err(8,!S.shop?'Please select a tailor.':'');
+case 10:if(!S.payKey)return err(10,'Choose a payment type.');
+ if(LIVE)return err(10,!(S.order?.details?.quote?.approved)?'Approve the tailor\'s quotation to confirm the order (ask them in chat if it has not arrived).':'');
+ return err(10,!$('#custName').value.trim()||$('#custPhone').value.replace(/\D/g,'').length<10?'Enter your name and a 10-digit mobile number.':'')}return true}
+function update(){STEPS.forEach((s,i)=>s.classList.toggle('active',i===cur));[...prog.children].forEach((b,i)=>b.classList.toggle('on',i<=cur));$('#stepName').textContent='Step '+(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].dataset.title;$('#stepPct').textContent=Math.round((cur+1)/STEPS.length*100)+'%';
+$('#back').disabled=cur===0||cur===11||(LIVE&&cur>=9);
+$('#next').textContent=cur===11?'START NEW REQUEST':cur===10?'CONFIRM ORDER':cur===8?(LIVE?'SEND REQUEST TO TAILOR':'CONTINUE WITH TAILOR'):'CONTINUE';window.scrollTo({top:0,behavior:'smooth'});if(window.SUGGEST)parent.postMessage({t:'fs-step'},location.origin)}
+function showTracking(){$('#orderLine').textContent='Order #'+S.order.id+' with '+S.shop.n+'. Track every stage below.';$('#waBtn').href='https://wa.me/919642124442?text='+encodeURIComponent('Please share an update for BRITL order #'+S.order.id);$('#demoPanel').hidden=LIVE;$('#liveActions').hidden=!LIVE}
+$('#next').onclick=async()=>{
+if(cur===11)return window.SUGGEST?parent.postMessage({t:'fs-done'},location.origin):location.reload();
+if(!validate())return;const btn=$('#next');
+if(cur===8&&LIVE&&!S.order){btn.disabled=true;btn.textContent='SENDING…';
+try{const d=orderDetails();const o=await api('/customer/orders',{method:'POST',body:JSON.stringify({vendorId:S.shop.id,description:[d.category,d.gender,d.fabric,d.colourName].join(' · '),details:d})});S.order={...o,events:[]};try{S.order=(await fetchOrder())||S.order}catch(e){}}
+catch(e){err(8,e.message);btn.disabled=false;update();return}btn.disabled=false}
+if(cur===9&&LIVE){try{await api('/customer/orders/'+S.order.id+'/preferences',{method:'POST',body:JSON.stringify({speed:SPEEDS[S.speed][0],customizationNotes:$('#custNotes').value.trim()})})}catch(e){err(9,e.message);return}}
+if(cur===10){if(LIVE){try{await api('/customer/orders/'+S.order.id+'/preferences',{method:'POST',body:JSON.stringify({paymentType:S.payKey})});await refreshOrder()}catch(e){err(10,e.message);return}
+ cur=11;showTracking();paintLiveTrack(S.order);update();return}
+S.order={id:'DEMO'+Date.now().toString().slice(-5),stage:0};cur=11;showTracking();paintTrack();update();return}
+cur++;if(cur===8){if(S.pref==='Specific')$('#shopSearch').value=$('#prefName').value.trim();$('#shopHead').textContent=S.pref==='Suggest'?'BRITL suggests these tailors':S.pref==='Specific'?'Matching tailors':'All tailors';$('#shopSub').textContent=S.pref==='Suggest'?'Best matches for your product, by rating.':'Ranked by rating for your product. Search by name for a specific brand.';renderShops()}
+if(cur===9){$('#custNotesWrap').hidden=!LIVE;startDiscuss();clearInterval(poll);if(LIVE)poll=setInterval(()=>{pullMessages();refreshOrder()},5000)}
+if(cur===10)startCheckout();
+update()};
+$('#back').onclick=()=>{if(window.SUGGEST&&cur===3){parent.postMessage({t:'fs-back'},location.origin);return}if(cur>0){cur--;update()}};
+
+// Called by the Suggest Me page (same origin, embedded) to continue the order without leaving it.
+window.suggestStart=async function(o){await BOOT;window.SUGGEST=true;
+ const clickText=(sel,t)=>{const b=[...document.querySelectorAll(sel+' button')].find(x=>(x.querySelector('strong')||x).textContent.trim().toLowerCase()===String(t).toLowerCase());b&&b.click()};
+ clickText('#productChoices',o.product);clickText('#genderChoices',o.gender);
+ $('#ageInput').value=o.age;S.age=String(o.age);
+ const fo=[...$('#fabricType').options].find(x=>x.text===o.fabric);if(fo)$('#fabricType').value=fo.value||fo.text;
+ const sw=[...document.querySelectorAll('#swatches .sw')].find(x=>x.title===o.colour);sw&&sw.click();
+ $('#shade').value={light:2,mid:5,deep:8}[o.shade]||5;$('#shade').dispatchEvent(new Event('input'));
+ if(o.file){const dt=new DataTransfer();dt.items.add(o.file);$('#clothPhoto').files=dt.files;$('#clothPhoto').dispatchEvent(new Event('change'))}
+ S.persona=o.persona||'';S.suggested=o.style||'';
+ if(o.style&&!$('#comments').value)$('#comments').value='Suggested style: '+o.style;
+ cur=3;update()};
+
+// prefill from Suggest Me (?product=&gender=&age=&fabric=&colour=)
+(function(){const q=new URLSearchParams(location.search);if(![...q.keys()].length)return;
+ const clickText=(sel,t)=>{const b=[...document.querySelectorAll(sel+' button')].find(x=>x.textContent.trim().toLowerCase().startsWith(String(t).toLowerCase()));b&&b.click()};
+ if(q.get('product'))clickText('#productChoices',q.get('product'));
+ if(q.get('gender'))clickText('#genderChoices',q.get('gender'));
+ const a=(q.get('age')||'').trim();if(/^\d{1,3}$/.test(a)){$('#ageInput').value=a;S.age=a}
+ const f=q.get('fabric');if(f){const o=[...$('#fabricType').options].find(x=>x.text===f);if(o)$('#fabricType').value=o.value||o.text}
+ const c=q.get('colour');if(c){const b=[...document.querySelectorAll('#swatches .sw')].find(x=>x.title===c);b&&b.click()}
+ const m=document.createElement('p');m.className='notice';m.textContent='Pre-filled from your Suggest Me result. Add your cloth photo and continue.';$('#modebar').insertAdjacentElement('afterend',m);
+})();
+
+// boot: decide live vs demo
+const BOOT=(async function(){let msg='';
+try{const {user}=await api('/auth/me');try{AUTO_DAYS=(await api('/order-policy')).autoConfirmDays||3}catch(e){}
+ if(user&&user.role==='customer'){USER=user;const vs=await api('/customer/vendors');LIVE=true;
+  shops=vs.map(v=>({id:v.id,n:v.business_name,c:v.city||'',pins:(v.service_pincodes||'').split(',').filter(Boolean),r:Number(v.rating)||0,rv:v.review_count||0,sp:[v.business_type||'Tailoring'],live:true}));
+  $('#modebar').className='modebar live';$('#modebar').textContent='Signed in as '+user.name+'. Your request goes to a real, approved tailor and you can chat, call and track the order.';
+  $('#shopNote').textContent='Only tailors approved by BRITL are listed here.';
+ }else if(user){msg='You are signed in as a '+user.role+'. Sign in as a customer to place real orders — showing a demo.'}
+ else msg='Demo mode — tailors shown are samples and nothing is sent. <a href="/customer"><b>Sign in as a customer</b></a> to place a real order.'
+}catch(e){msg='Demo mode — the BRITL platform server is not connected, so tailors shown are samples and nothing is sent.'}
+if(!LIVE){$('#modebar').innerHTML=msg;$('#shopNote').innerHTML='⚠ These are <b>sample listings</b> for demonstration. Real, verified tailors appear once you are signed in as a customer.'}
+SPEEDS.forEach((s,i)=>{const b=$('#speedChoices').children[i];b.querySelector('strong').textContent=s[1]+(LIVE?'':(s[3]?' (+₹'+s[3]+')':' (free)'))});
+fillCities();update()})();
+</script></body></html>

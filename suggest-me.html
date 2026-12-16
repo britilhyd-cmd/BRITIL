@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suggest Me | BRITL</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--burgundy:#5a1834;--deep:#3f1025;--rose:#8b3e5b;--gold:#c5a16a;--ivory:#fbf7f3;--ink:#34232c;--muted:#786b72;--line:#eadfe3}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:16px 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--burgundy);text-decoration:none}button,input,select{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.brand{font:700 25px 'Playfair Display',serif;color:var(--burgundy)}.brand small{display:block;font:700 14px 'DM Sans';letter-spacing:.5px;line-height:1.3;max-width:240px;color:var(--muted);margin-top:4px}
+.wrap{max-width:900px;margin:26px auto 40px;padding:0 16px}
+.eyebrow{font-size:14px;letter-spacing:2px;color:var(--gold);font-weight:700}
+h1.title{font:600 clamp(30px,4.5vw,44px)/1.1 'Playfair Display',serif;margin:8px 0}
+.intro{color:var(--muted);font-size:15px;line-height:1.7;max-width:640px;margin:0}
+.progress{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:20px 0 8px}.progress span{height:5px;border-radius:9px;background:#e8dce0}.progress span.on{background:var(--burgundy)}
+.step-label{color:var(--muted);font-size:14px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 28px #3814260b}
+.step{display:none}.step.active{display:block}
+.step h2{font:600 27px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 6px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.choice{border:1px solid var(--line);border-radius:9px;padding:14px;text-align:left;background:#fffdfa;cursor:pointer;color:var(--ink)}
+.choice strong{display:block;color:var(--burgundy);font:600 18px 'Playfair Display',serif;margin-bottom:4px}.choice small{color:var(--muted);font-size:14px;line-height:1.5}
+.choice.selected{border:2px solid var(--rose);background:#f8eef2}.choice:hover{border-color:var(--rose)}
+.field{display:block;margin:12px 0;font-size:14px;font-weight:700;color:#57464e}
+.field input,.field select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #ddcdd4;border-radius:6px;background:#fff;font-size:15px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.drop{border:2px dashed #cdb3be;border-radius:10px;background:#faf3f5;padding:22px;text-align:center;cursor:pointer;display:block}
+.drop input{display:none}.drop b{display:block;color:var(--burgundy)}.drop small{color:var(--muted);font-size:14px}
+.preview{max-width:200px;max-height:200px;object-fit:cover;border-radius:8px;display:none;margin:12px auto 0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d8c8cf;cursor:pointer;padding:0}
+.sw.selected{box-shadow:0 0 0 3px var(--burgundy)}
+.sec-title{font-weight:700;color:#57464e;font-size:14px;margin:16px 0 4px}
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.persona{border:1px solid var(--line);border-radius:10px;background:#fffdfa;padding:10px 6px 12px;cursor:pointer;text-align:center;color:var(--ink)}
+.persona svg{display:block;margin:0 auto 6px}.persona b{display:block;font-size:15px;color:var(--burgundy)}.persona small{color:var(--muted);font-size:14px}
+.persona.selected{border:2px solid var(--rose);background:#f8eef2}.persona:hover{border-color:var(--rose)}
+.err{color:#a43b32;font-size:14px;min-height:16px;margin:8px 0 0}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--burgundy);background:var(--burgundy);color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;display:inline-block;letter-spacing:.4px}
+.btn:hover{background:var(--deep);color:#fff}.btn.alt{background:#fff;color:var(--burgundy);border-color:#d8c2cb}.btn.alt:hover{background:#f7edf1;color:var(--burgundy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{background:#fbf1df;border:1px solid #e8d7bd;color:#725b3c;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;margin:12px 0}
+.summary{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#faf3f5;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;font-size:15px}
+.summary img{width:64px;height:64px;object-fit:cover;border-radius:8px}.summary i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #d8c8cf;vertical-align:-2px;margin-right:4px}
+.rec{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:#fff}
+.rec.top1{border:2px solid var(--rose);background:#fffafb}
+.rec h3{font:600 23px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 2px}
+.pct{float:right;font-weight:700;font-size:15px;color:#286443;background:#edf4ee;border-radius:20px;padding:4px 10px}
+.rec .style{font-weight:700;margin:6px 0 2px}.rec p{margin:4px 0;color:var(--muted);font-size:15px;line-height:1.6}
+.rec ul{margin:6px 0 12px;padding-left:18px;font-size:15px;line-height:1.7}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:3px 8px;background:#f7ecd5;color:#7a5a1d;margin-bottom:6px}
+[hidden]{display:none!important}
+.rec .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.modal{position:fixed;inset:0;background:#2a0e1a99;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px;text-align:center;max-height:92vh;overflow:auto}
+.modal h3{font:600 23px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 4px}
+.modal .demo{display:inline-block;font-size:14px;font-weight:700;background:#fbf1df;color:#725b3c;border-radius:20px;padding:4px 12px;margin:4px 0 10px}
+#orderWrap h2{font:600 27px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 4px}
+#orderFrame{width:100%;border:0;display:block;min-height:600px;background:transparent}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.actions .btn{flex:1}.persona-grid{gap:6px}}
+</style></head><body>
+<header class="top"><a class="brand" href="/">BRITL<small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a><a href="/" style="font-size:14px;font-weight:700">← Back to website</a></header>
+<main class="wrap">
+<div class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</div><h1 class="title">Suggest me</h1>
+<p class="intro">Show us your fabric and tell us about the wearer. We match the cloth, its colour and the person to the outfit that suits best.</p>
+<div class="progress" id="progress"></div><div class="step-label" id="stepLabel"></div>
+<div class="card">
+
+<section class="step active" data-title="Fabric picture"><h2>Upload your fabric picture</h2><p class="sub">A clear photo of the cloth in daylight. We read its colour for you.</p>
+<label class="drop"><b>Tap to upload fabric photo</b><small>JPG or PNG. Stays on your device; nothing is uploaded.</small><input type="file" id="fabricPhoto" accept="image/*"></label>
+<img class="preview" id="fabricPrev" alt="Your fabric"><p class="err" id="err0"></p></section>
+
+<section class="step" data-title="Fabric type & colour"><h2>Fabric type and colour</h2><p class="sub" id="colourHint">Choose the fabric type and confirm the colour.</p>
+<label class="field">Fabric type<select id="fabricType"><option value="">Choose fabric</option><option>Cotton</option><option>Silk</option><option>Georgette</option><option>Chiffon</option><option>Linen</option><option>Velvet</option><option>Crepe</option><option>Satin</option><option>Net / lace</option><option>Denim</option><option>Wool blend</option><option>Other / not sure</option></select></label>
+<div class="sec-title">Colour</div><div class="swatches" id="swatches"></div>
+<label class="field">Shade<select id="shade"><option value="light">Light / pastel</option><option value="mid" selected>Medium</option><option value="deep">Deep / dark</option></select></label>
+<p class="err" id="err1"></p></section>
+
+<section class="step" data-title="Gender"><h2>Who is it for?</h2><div class="choices" id="genderChoices"></div><p class="err" id="err2"></p></section>
+
+<section class="step" data-title="Age"><h2>Enter age</h2><label class="field">Age of the person (years)<input id="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="e.g. 28"></label><p class="err" id="err3"></p></section>
+
+<section class="step" data-title="Persona"><h2>Pick the closest persona</h2><p class="sub">Choose the skin tone and height that look most like the wearer (9 personas). Weight is a range below.</p>
+<div class="persona-grid" id="personas"></div>
+<label class="field">Weight range<select id="weight"><option value="">Choose weight range</option><option value="slim">Under 50 kg</option><option value="regular">50 – 65 kg</option><option value="full">65 – 80 kg</option><option value="plus">Over 80 kg</option></select></label>
+<div class="sec-title">Or use a live photo of the customer (optional)</div>
+<label class="drop"><b>Take / upload a photo of the customer</b><small>We estimate the skin tone from the photo, only on this device. You can change the persona afterwards. Lighting affects the estimate.</small><input type="file" id="livePhoto" accept="image/*" capture="user"></label>
+<img class="preview" id="livePrev" alt="Customer photo"><p class="err" id="err4"></p></section>
+
+<section class="step" data-title="Your suggestions"><h2>Suggested for you</h2><div id="result"></div></section>
+
+<div class="actions"><button class="btn alt" id="back" type="button">BACK</button><button class="btn" id="next" type="button">CONTINUE</button></div>
+</div>
+<section id="orderWrap" hidden><h2>Complete your order</h2><p class="sub" id="orderLead"></p><iframe id="orderFrame" title="Complete your order" scrolling="no"></iframe></section>
+<p class="notice" id="mainNotice">Suggestions are style guidance based on fabric, colour, age and body proportions, not a guarantee. A tailor can fine-tune every recommendation.</p>
+</main>
+<script src="/style-engine.js"></script>
+<script src="/tryon.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=[['Red','#c0272d'],['Maroon','#6e1630'],['Orange','#e07a24'],['Yellow','#e8c63b'],['Green','#2f7d4b'],['Teal','#1f8a8a'],['Blue','#2f66b3'],['Navy','#1b2750'],['Purple','#6d3a8f'],['Pink','#d9628f'],['Brown','#7a4a2b'],['Grey','#8a8a8a'],['Black','#1b1b1b'],['White','#f5f3ee']];
+const S={cloth:'',color:null,gender:'',skin:'',height:'',cur:0};
+const STEPS=[...document.querySelectorAll('.step')];STEPS.forEach(()=>$('#progress').appendChild(document.createElement('span')));
+
+// colour swatches
+COLORS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='sw';b.title=c[0];b.style.background=c[1];b.onclick=()=>pickColor(c[0]);$('#swatches').appendChild(b)});
+function pickColor(n){S.color=n;[...$('#swatches').children].forEach(x=>x.classList.toggle('selected',x.title===n))}
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function sample(img,box){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');const sw=img.naturalWidth,sh=img.naturalHeight,[l,t,w,h]=box;x.drawImage(img,sw*l,sh*t,sw*w,sh*h,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}return[r/n,g/n,b/n]}
+const lum=([r,g,b])=>.2126*r+.7152*g+.0722*b;
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>ok({img:i,url:u});i.onerror=no;i.src=u})}
+
+$('#fabricPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const {img,url}=await loadImg(f);S.cloth=url;S.clothFile=f;const p=$('#fabricPrev');p.src=url;p.style.display='block';
+ const rgb=sample(img,[.2,.2,.6,.6]);let best=null,bd=1e9;COLORS.forEach(c=>{const k=hex2rgb(c[1]),d=(k[0]-rgb[0])**2+(k[1]-rgb[1])**2+(k[2]-rgb[2])**2;if(d<bd){bd=d;best=c[0]}});
+ pickColor(best);const L=lum(rgb);$('#shade').value=L>175?'light':L<85?'deep':'mid';$('#colourHint').textContent='We read the colour as '+best+' from your photo. Change it if it looks off.';$('#err0').textContent=''}catch(x){$('#err0').textContent='Could not read that image. Try another photo.'}};
+
+// gender
+['Women','Men','Girls','Boys'].forEach(g=>{const b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML='<strong>'+g+'</strong>';b.onclick=()=>{S.gender=g;[...$('#genderChoices').children].forEach(x=>x.classList.toggle('selected',x===b));drawPersonas()};$('#genderChoices').appendChild(b)});
+
+// personas: 3 skin tones x 3 heights = 9
+const SKINS=[['fair','Fair','#f1c9a8'],['medium','Medium','#c98f62'],['deep','Deep','#7a4a2e']];
+const HEIGHTS=[['short','Short'],['average','Average'],['tall','Tall']];
+function heightRange(h){const kid=ageN()<18,m=S.gender==='Men'||S.gender==='Boys';if(kid)return h==='short'?'shorter than most peers':h==='tall'?'taller than most peers':'about average for age';
+ return m?{short:'under 5\'6" (168 cm)',average:'5\'6" – 5\'10"',tall:'over 5\'10" (178 cm)'}[h]:{short:'under 5\'2" (157 cm)',average:'5\'2" – 5\'6"',tall:'over 5\'6" (168 cm)'}[h]}
+const ageN=()=>parseInt($('#age').value,10)||0;
+function fig(skin,h){const hh={short:70,average:86,tall:102}[h],top=118-hh;return '<svg width="54" height="124" viewBox="0 0 54 124" aria-hidden="true"><circle cx="27" cy="'+(top+8)+'" r="8" fill="'+skin+'"/><path d="M15 '+(top+20)+' q12 -6 24 0 l4 '+(hh*.45)+' h-32z" fill="'+skin+'" opacity=".85"/><rect x="19" y="'+(top+20+hh*.45)+'" width="6" height="'+(hh-28-hh*.45+8)+'" rx="3" fill="'+skin+'"/><rect x="29" y="'+(top+20+hh*.45)+'" width="6" height="'+(hh-28-hh*.45+8)+'" rx="3" fill="'+skin+'"/></svg>'}
+function drawPersonas(){const g=$('#personas');g.innerHTML='';SKINS.forEach(s=>HEIGHTS.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='persona'+(S.skin===s[0]&&S.height===h[0]?' selected':'');b.dataset.k=s[0]+'-'+h[0];b.innerHTML=fig(s[2],h[0])+'<b>'+s[1]+' · '+h[1]+'</b><small>'+heightRange(h[0])+'</small>';b.onclick=()=>{S.skin=s[0];S.height=h[0];drawPersonas()};g.appendChild(b)}))}
+drawPersonas();$('#age').addEventListener('input',drawPersonas);
+
+$('#livePhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const {img,url}=await loadImg(f);const p=$('#livePrev');p.src=url;p.style.display='block';const L=lum(sample(img,[.35,.3,.3,.3]));S.skin=L>165?'fair':L>105?'medium':'deep';drawPersonas();$('#err4').textContent='Skin tone estimated as '+S.skin+'. Pick a height persona and change the tone if needed.'}catch(x){$('#err4').textContent='Could not read that image.'}};
+
+// (engine lives in /style-engine.js)
+function showResult(){const g=S.gender,age=ageN(),c={fabric:$('#fabricType').value,color:S.color,shade:$('#shade').value,gender:g,age,skin:S.skin,height:S.height,build:$('#weight').value};
+ const hex=COLORS.find(x=>x[0]===S.color)[1],recs=recommend(c);
+ let h='<div class="summary">'+(S.cloth?'<img src="'+S.cloth+'" alt="Your fabric">':'')+'<div><b>'+esc(c.fabric)+'</b> · <i style="background:'+hex+'"></i>'+esc(S.color)+' ('+esc($('#shade').selectedOptions[0].text)+')<br>'+esc(g)+' · '+age+' yrs · '+esc(SKINS.find(s=>s[0]===c.skin)[1])+' skin · '+esc(HEIGHTS.find(x=>x[0]===c.height)[1])+' height · '+esc($('#weight').selectedOptions[0].text)+'</div></div>';
+ recs.forEach((r,i)=>{  h+='<div class="rec'+(i===0?' top1':'')+'"><span class="pct">'+r.pct+'% match</span>'+(i===0?'<span class="tag">BEST FOR YOU</span>':'')+'<h3>'+esc(r.p)+'</h3><div class="style">'+esc(r.style)+'</div><p>'+esc(r.tip)+'</p><ul>'+r.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="row"><button class="btn alt" type="button" data-try="'+i+'">✨ AI FITMENT</button><button class="btn" type="button" data-go="'+i+'">PROCEED TO ORDER</button></div></div>'});
+ $('#result').innerHTML=h;S.recs=recs;S.ctx=c}
+
+// ---------- AI Fitment placeholder + continue to order ----------
+function tryOn(){BRITLTryOn.open()}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.try!=null)tryOn();if(t.dataset.go!=null)goOrder(+t.dataset.go)});
+let sizer=null;
+function goOrder(i){const r=S.recs[i],c=S.ctx;$('.card').hidden=true;$('.progress').hidden=true;$('#stepLabel').hidden=true;$('#mainNotice').hidden=true;
+ $('#orderLead').textContent='Your pick: '+r.p+' — '+r.style+'. Next: measurements, tailor, delivery charges, customizations, payment and your order.';
+ const w=$('#orderWrap'),f=$('#orderFrame');w.hidden=false;window.scrollTo({top:0});
+ const persona=[SKINS.find(x=>x[0]===c.skin)[1]+' skin',c.height+' height',$('#weight').selectedOptions[0].text].join(', ');
+ f.onload=()=>{if(f.src.indexOf('embed=1')>0)f.contentWindow.suggestStart({product:r.p,gender:c.gender,age:c.age,fabric:c.fabric,colour:S.color,shade:c.shade,file:S.clothFile,style:r.style,persona})};
+ f.src='/find-stylist.html?embed=1';
+ clearInterval(sizer);sizer=setInterval(()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=Math.max(600,d.documentElement.scrollHeight)+'px'}catch(e){}},300)}
+window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const t=e.data&&e.data.t;
+ if(t==='fs-back'){clearInterval(sizer);$('#orderWrap').hidden=true;$('#orderFrame').src='about:blank';$('.card').hidden=false;$('.progress').hidden=false;$('#stepLabel').hidden=false;$('#mainNotice').hidden=false;window.scrollTo({top:0})}
+ if(t==='fs-step')window.scrollTo({top:$('#orderWrap').offsetTop-10,behavior:'smooth'});
+ if(t==='fs-done')location.reload()});
+
+// ---------- wizard navigation ----------
+function show(i){S.cur=i;STEPS.forEach((s,k)=>s.classList.toggle('active',k===i));[...$('#progress').children].forEach((d,k)=>d.classList.toggle('on',k<=i));$('#stepLabel').textContent='Step '+(i+1)+' of '+STEPS.length+' · '+STEPS[i].dataset.title;$('#back').style.visibility=i?'visible':'hidden';$('#next').hidden=i===STEPS.length-1;if(i===STEPS.length-1){$('.actions').innerHTML='<button class="btn alt" id="again" type="button">START OVER</button>';$('#again').onclick=()=>location.reload()}}
+function err(i,m){$('#err'+i).textContent=m||'';return !m}
+function validate(){switch(S.cur){
+ case 0:return err(0,!S.cloth?'Please upload a photo of your fabric.':'');
+ case 1:return err(1,!$('#fabricType').value?'Choose the fabric type.':!S.color?'Choose a colour.':'');
+ case 2:return err(2,!S.gender?'Please select who it is for.':'');
+ case 3:{const a=$('#age').value.trim();return err(3,!/^\d{1,3}$/.test(a)||+a<1||+a>120?'Please enter a valid age in years (1–120).':'')}
+ case 4:return err(4,!S.skin||!S.height?'Pick one of the 9 personas (skin tone and height).':!$('#weight').value?'Choose a weight range.':'');
+}return true}
+$('#next').onclick=()=>{if(!validate())return;if(S.cur===STEPS.length-2)showResult();show(S.cur+1);window.scrollTo({top:0,behavior:'smooth'})};
+$('#back').onclick=()=>{if(S.cur>0)show(S.cur-1)};
+show(0);
+</script></body></html>

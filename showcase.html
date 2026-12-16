@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique Showcase | BRITL</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--burgundy:#5a1834;--deep:#3f1025;--rose:#8b3e5b;--gold:#c5a16a;--ivory:#fbf7f3;--ink:#34232c;--muted:#6d6068;--line:#eadfe3}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--burgundy);text-decoration:none}button,input,select{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 1240px)/2));display:flex;gap:16px;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.brand{font:700 25px 'Playfair Display',serif;color:var(--burgundy)}.brand small{display:block;font:700 14px 'DM Sans';letter-spacing:.4px;line-height:1.3;max-width:280px;color:var(--muted);margin-top:4px}
+.search{flex:1;min-width:240px;display:flex;background:#f5eef0;border-radius:8px;border:1px solid transparent}.search:focus-within{border-color:var(--rose);background:#fff}
+.search input{flex:1;border:0;background:transparent;padding:13px 14px;font-size:16px;outline:0;min-width:0}.search span{padding:12px 4px 0 14px;font-size:18px}
+.back{font-size:15px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 50px}
+.cats{display:flex;gap:18px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:thin}
+.cat{flex:0 0 auto;width:96px;text-align:center;background:none;border:0;cursor:pointer;color:var(--ink)}
+.cat .ic{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(180deg,#fbf4ef,#f1dfe5);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:2px solid transparent}
+.cat .ic svg{height:74px;width:auto}.cat b{display:block;font-size:14px;line-height:1.25}.cat.on .ic{border-color:var(--burgundy)}.cat.on b{color:var(--burgundy)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:10px 0 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.bar h1{font:600 26px 'Playfair Display',serif;margin:0;color:var(--ink)}.bar p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap}.ctrl select,.chip{border:1px solid #d8c2cb;border-radius:20px;background:#fff;padding:9px 14px;font-size:15px;font-weight:600;color:var(--burgundy);cursor:pointer}
+.chip.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.banner{margin:12px 0;padding:10px 14px;border-radius:8px;background:#fbf1df;color:#725b3c;border:1px solid #e8d7bd;font-size:15px;line-height:1.5}
+.panel{background:#faf3f5;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.panel h2{font:600 21px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 4px}.sub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.field{display:block;font-size:14px;font-weight:700;color:#57464e}
+.field input,.field select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #ddcdd4;border-radius:6px;background:#fff;font-size:15px;color:var(--ink)}
+.btn{border:1px solid var(--burgundy);background:var(--burgundy);color:#fff;padding:11px 16px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;display:inline-block;letter-spacing:.3px}
+.btn:hover{background:var(--deep)}.btn.alt{background:#fff;color:var(--burgundy);border-color:#d8c2cb}.btn.alt:hover{background:#f7edf1}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:2px 8px;background:#fbf1df;color:#725b3c;margin:0 6px 4px 0}.tag.ok{background:#edf4ee;color:#286443}.tag.gold{background:#f7ecd5;color:#7a5a1d}.tag.live{background:#e4f0e7;color:#1e5a38}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;border:1px solid transparent}.card:hover{border-color:var(--line);box-shadow:0 10px 26px #3814261a}
+.card.best{outline:2px solid var(--rose)}
+.art{background:linear-gradient(180deg,#fbf4ef,#f3e6ea);text-align:center;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.art svg{height:88%;width:auto;max-width:100%}.art img{width:100%;height:100%;object-fit:cover}
+.cbody{padding:10px 4px 14px;display:flex;flex-direction:column;gap:3px;flex:1}.cbody h3{font:600 17px 'DM Sans',sans-serif;margin:0;color:var(--ink)}
+.cbody p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}.price{font-weight:700;font-size:17px;color:var(--ink)}
+.why{color:#286443;font-size:14px}
+.cact{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.cact .btn{flex:1;padding:10px 8px;text-align:center}
+.err{color:#a43b32;font-size:14px;min-height:18px;margin:8px 0 0}
+#orderWrap{max-width:1240px;margin:0 auto;padding:20px 16px 50px}#orderWrap h2{font:600 27px 'Playfair Display',serif;color:var(--burgundy);margin:0 0 4px}
+#orderFrame{width:100%;border:0;display:block;min-height:600px;background:transparent}
+[hidden]{display:none!important}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:480px){.pgrid{grid-template-columns:1fr}.brand small{display:none}}
+</style></head><body>
+<header class="top"><a class="brand" href="/">BRITL<small>YOUR FABRIC. YOUR TAILOR. BROUGHT TO LIFE.</small></a>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" placeholder="Search kurta, saree, shirt, silk, maroon…" aria-label="Search products"></label>
+<a class="back" href="/">← Back to website</a></header>
+
+<main class="wrap" id="main">
+<div class="cats" id="cats" aria-label="Shop by category"></div>
+<div class="banner" id="sampleBanner" hidden><b>Sample designs.</b> Items tagged SAMPLE are demo listings to preview the showcase. Products tagged LIVE are added by BRITL partner boutiques.</div>
+
+<div class="bar"><div><h1 id="title">Top products</h1><p id="count"></p></div>
+<div class="ctrl"><button class="chip" type="button" id="persBtn">✨ Personalise for me</button><select id="sort" aria-label="Sort"><option value="top">Top picks</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+
+<section class="panel" id="persona" hidden><h2>Who is it for?</h2><p class="sub">Fill this in to rank the designs that suit the wearer and and to place an order.</p>
+<div class="pgrid">
+<label class="field">For<select id="pG"><option value="">Choose</option><option>Women</option><option>Men</option><option>Girls</option><option>Boys</option></select></label>
+<label class="field">Age (years)<input id="pA" type="number" min="1" max="120" inputmode="numeric" placeholder="e.g. 28"></label>
+<label class="field">Skin tone<select id="pS"><option value="">Choose</option><option value="fair">Fair</option><option value="medium">Medium</option><option value="deep">Deep</option></select></label>
+<label class="field">Height<select id="pH"><option value="">Choose</option><option value="short">Short</option><option value="average">Average</option><option value="tall">Tall</option></select></label>
+<label class="field">Weight range<select id="pW"><option value="">Choose</option><option value="slim">Under 50 kg</option><option value="regular">50 – 65 kg</option><option value="full">65 – 80 kg</option><option value="plus">Over 80 kg</option></select></label>
+</div>
+<div class="row"><button class="btn" id="suggestBtn" type="button">SUGGEST FOR ME</button><button class="btn alt" id="clearBtn" type="button">CLEAR</button><a href="/suggest-me.html">Have your own fabric? Try Suggest Me →</a></div><p class="err" id="pErr"></p></section>
+
+<div class="grid" id="grid"></div>
+</main>
+
+<section id="orderWrap" hidden><h2>Complete your order</h2><p class="sub" id="orderLead"></p><p><button class="btn alt" id="orderBack" type="button">← BACK TO SHOWCASE</button></p><iframe id="orderFrame" title="Complete your order" scrolling="no"></iframe></section>
+
+<script src="/style-engine.js"></script>
+<script src="/tryon.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEX={Red:'#c0272d',Maroon:'#6e1630',Orange:'#e07a24',Yellow:'#e8c63b',Green:'#2f7d4b',Teal:'#1f8a8a',Blue:'#2f66b3',Navy:'#1b2750',Purple:'#6d3a8f',Pink:'#d9628f',Brown:'#7a4a2b',Grey:'#8a8a8a',Black:'#1b1b1b',White:'#f5f3ee',Gold:'#c5a16a',Cream:'#efe3c8'};
+const hexOf=c=>HEX[String(c||'').trim().replace(/^./,x=>x.toUpperCase())]||'#8b3e5b';
+// Sample vendors (fictional demo listings) and 10 designs each
+const VENDORS=[
+ {id:'a',n:'Sample · Rani Ethnic Studio',c:'Hyderabad',sp:'Salwar suits, sarees, blouses, bridal lehengas'},
+ {id:'b',n:'Sample · Gents Classic Tailors',c:'Bengaluru',sp:'Shirts, kurtas, suits and sherwanis for men'},
+ {id:'c',n:'Sample · Little Stitches Kids',c:'Chennai',sp:'Frocks, ethnic sets and daily wear for children'},
+ {id:'d',n:'Sample · Urban Fit Co.',c:'Mumbai',sp:'Contemporary dresses, co-ords and tailored wear'}];
+// v, name, cat(engine product), gender, fabric, colour, shade, price, kind
+const P=[
+['a','Anarkali salwar suit','Kurta / salwar','Women','Georgette','Maroon','deep',2400],
+['a','Straight cotton salwar kameez','Kurta / salwar','Women','Cotton','Teal','mid',1500],
+['a','Kanchipuram silk saree with blouse','Saree & ethnic wear','Women','Silk','Red','deep',4200],
+['a','Bridal velvet lehenga','Lehenga','Women','Velvet','Maroon','deep',9500],
+['a','Designer silk blouse','Blouse','Women','Silk','Yellow','mid',1100],
+['a','Palazzo kurta set','Kurta / salwar','Women','Crepe','Pink','light',1900],
+['a','Patiala salwar suit','Kurta / salwar','Women','Cotton','Orange','mid',1700],
+['a','Net party lehenga','Lehenga','Women','Net / lace','Purple','mid',6800],
+['a','Chiffon festive saree set','Saree & ethnic wear','Women','Chiffon','Pink','light',2600],
+['a','Velvet bridal blouse','Blouse','Women','Velvet','Green','deep',1800],
+['b','Formal cotton shirt','Shirt / trousers','Men','Cotton','Blue','light',900],
+['b','Linen summer shirt','Shirt / trousers','Men','Linen','White','light',1100],
+['b','Wool-blend trousers','Shirt / trousers','Men','Wool blend','Grey','mid',1400],
+['b','Cotton kurta pyjama','Kurta / salwar','Men','Cotton','Navy','mid',1600],
+['b','Linen pathani suit','Kurta / salwar','Men','Linen','Black','deep',2200],
+['b','Velvet wedding sherwani','Suit / sherwani','Men','Velvet','Maroon','deep',9800],
+['b','Silk festive sherwani','Suit / sherwani','Men','Silk','Green','mid',8200],
+['b','Three-piece wool suit','Suit / sherwani','Men','Wool blend','Navy','deep',11500],
+['b','Denim casual shirt','Shirt / trousers','Men','Denim','Blue','mid',1200],
+['b','Silk Nehru jacket set','Suit / sherwani','Men','Silk','Brown','mid',5200],
+['c','Cotton party frock','Kidswear','Girls','Cotton','Pink','light',700],
+['c','Silk lehenga choli for girls','Kidswear','Girls','Silk','Red','mid',2600],
+['c','Boys kurta pyjama','Kidswear','Boys','Cotton','Yellow','mid',900],
+['c','Boys shirt and shorts set','Kidswear','Boys','Cotton','Blue','light',800],
+['c','Net princess gown','Kidswear','Girls','Net / lace','Purple','light',2200],
+['c','Boys velvet sherwani','Kidswear','Boys','Velvet','Maroon','deep',3200],
+['c','Denim dungaree','Kidswear','Girls','Denim','Blue','mid',1100],
+['c','Girls georgette salwar set','Kidswear','Girls','Georgette','Green','mid',1300],
+['c','Satin birthday gown','Kidswear','Girls','Satin','Pink','light',1900],
+['c','Cotton festive kurta set','Kidswear','Boys','Cotton','Orange','mid',1000],
+['d','Crepe wrap dress','Dress / western','Women','Crepe','Teal','mid',2100],
+['d','Satin slip dress','Dress / western','Women','Satin','Maroon','deep',2500],
+['d','Linen co-ord set','Dress / western','Women','Linen','Brown','light',2300],
+['d','Tailored cotton shirt and trousers','Shirt / trousers','Women','Cotton','White','light',1800],
+['d','Wool-blend blazer suit','Suit / sherwani','Women','Wool blend','Black','deep',6200],
+['d','Chiffon maxi dress','Dress / western','Women','Chiffon','Pink','light',2800],
+['d','Men\'s linen blazer set','Suit / sherwani','Men','Linen','Grey','mid',5600],
+['d','Cotton chinos and shirt','Shirt / trousers','Men','Cotton','Brown','mid',1700],
+['d','Denim shirt dress','Dress / western','Women','Denim','Blue','mid',2000],
+['d','Net cocktail dress','Dress / western','Women','Net / lace','Navy','deep',3400]
+].map((r,i)=>({id:i,v:r[0],name:r[1],cat:r[2],gender:r[3],fabric:r[4],colour:r[5],shade:r[6],price:r[7]}));
+
+
+// Browse categories (tile icon uses a drawing of a typical garment)
+const CATS=[['All','All','kurta','#8b3e5b'],['Women','Women','salwar','#6e1630'],['Men','Men','shirttrouser','#2f66b3'],['Kids','Kids','frock','#d9628f'],['Girls','Girls','frock','#c0272d'],['Boys','Boys','kidshort','#2f66b3'],
+ ['Kurta / salwar','Kurtas & salwars','salwar','#1f8a8a'],['Saree & ethnic wear','Sarees','saree','#c0272d'],['Lehenga','Lehengas','lehenga','#6d3a8f'],['Blouse','Blouses','blouse','#e8c63b'],
+ ['Shirt / trousers','Shirts & trousers','shirttrouser','#2f66b3'],['Suit / sherwani','Suits & sherwanis','suit','#1b2750'],['Dress / western','Dresses','dress','#d9628f'],['Kidswear','Kidswear','kidshort','#e07a24']];
+const S={cat:'All',q:'',sort:'top',persona:null,live:[]};
+const vendorOf=id=>VENDORS.find(v=>v.id===id);
+const kindOf=p=>BRITLArt.kindFor(p.cat,p.gender,p.fabric);
+const audience=p=>p.gender==='Girls'||p.gender==='Boys'?'Kids':p.gender;
+const personaFull=()=>{const g=$('#pG').value,a=$('#pA').value.trim(),s=$('#pS').value,h=$('#pH').value,w=$('#pW').value;return g&&/^\d{1,3}$/.test(a)&&+a>=1&&+a<=120&&s&&h&&w?{gender:g,age:+a,skin:s,height:h,build:w}:null};
+const ctxFor=(p,per)=>({fabric:p.fabric,color:p.colour,shade:p.shade||'mid',gender:per.gender,age:per.age,skin:per.skin,height:per.height,build:per.build});
+
+// all items = live vendor products first, then sample designs
+const SAMPLES=P.map(p=>({...p,sample:true,key:'s'+p.id}));
+const all=()=>S.live.concat(SAMPLES);
+
+CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='cat';b.dataset.k=c[0];b.innerHTML='<div class="ic"><svg viewBox="0 0 100 124" aria-hidden="true"><g>'+BRITLArt.art(c[2],c[3])+'</g></svg></div><b>'+esc(c[1])+'</b>';b.onclick=()=>{S.cat=c[0];render()};$('#cats').appendChild(b)});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render()});
+$('#sort').onchange=e=>{S.sort=e.target.value;render()};
+$('#persBtn').onclick=()=>{const p=$('#persona');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'nearest'})};
+
+function render(){
+ [...$('#cats').children].forEach(b=>b.classList.toggle('on',b.dataset.k===S.cat));
+ const matchCat=p=>S.cat==='All'||(['Women','Men','Kids'].includes(S.cat)?audience(p)===S.cat:['Girls','Boys'].includes(S.cat)?p.gender===S.cat:p.cat===S.cat);
+ let list=all().filter(p=>matchCat(p)&&(!S.q||(p.name+' '+p.fabric+' '+p.colour+' '+p.cat+' '+p.gender).toLowerCase().includes(S.q)));
+ const per=S.persona;let note='';
+ if(per){list=list.filter(p=>p.gender===per.gender);list=list.map(p=>({p,m:BRITLEngine.scoreOne(p.cat,ctxFor(p,per))}));if(S.sort==='top')list.sort((a,b)=>b.m.sc-a.m.sc);note=' · ranked for your persona'}
+ else list=list.map(p=>({p,m:null}));
+ if(S.sort==='low')list.sort((a,b)=>a.p.price-b.p.price);if(S.sort==='high')list.sort((a,b)=>b.p.price-a.p.price);
+ const catName=(CATS.find(c=>c[0]===S.cat)||[])[1]||'';
+ $('#title').textContent=S.q?'Results for "'+S.q+'"':S.cat==='All'?'Top products':catName;
+ $('#count').textContent=list.length+' design'+(list.length===1?'':'s')+note;
+ $('#sampleBanner').hidden=!list.some(x=>x.p.sample);
+ const g=$('#grid');g.innerHTML='';
+ if(!list.length){g.innerHTML='<p class="sub">No designs found. Try another category or search.</p>';return}
+ list.forEach(({p,m},i)=>{const d=document.createElement('div');d.className='card'+(m&&i<3?' best':'');
+  const vn=p.sample?vendorOf(p.v).n.replace('Sample · ',''):p.vendor,vc=p.sample?vendorOf(p.v).c:p.city;
+  const pic=p.imageUrl?'<img src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'" loading="lazy">':'<svg viewBox="0 0 100 124" aria-hidden="true"><g>'+BRITLArt.art(kindOf(p),hexOf(p.colour))+'</g></svg>';
+  d.innerHTML='<div class="art">'+pic+'</div><div class="cbody"><div>'+(p.sample?'<span class="tag">SAMPLE</span>':'<span class="tag live">LIVE</span>')+(m&&i<3?'<span class="tag gold">BEST FOR YOU</span>':'')+(m?'<span class="tag ok">'+m.pct+'% match</span>':'')+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(vn)+(vc?', '+esc(vc):'')+'</p><p>'+esc([p.fabric,p.colour].filter(Boolean).join(' · '))+'</p><div class="price">From ₹'+Number(p.price).toLocaleString('en-IN')+'</div>'+(m?'<p class="why">'+esc(m.reasons[0]||m.tip)+'</p>':'')+'<div class="cact"><button class="btn alt" type="button" data-try="'+esc(p.key)+'">✨ AI FITMENT</button><button class="btn" type="button" data-order="'+esc(p.key)+'">ORDER</button></div></div>';
+  g.appendChild(d)})}
+const find=k=>all().find(p=>p.key===k);
+
+$('#suggestBtn').onclick=()=>{const per=personaFull();if(!per){$('#pErr').textContent='Please fill all five fields (age 1–120) to get suggestions.';return}$('#pErr').textContent='';
+ if((per.age<13&&(per.gender==='Women'||per.gender==='Men'))||(per.age>=13&&(per.gender==='Girls'||per.gender==='Boys'))){$('#pErr').textContent='Age and "For" do not match: use Girls/Boys under 13 and Women/Men from 13.';return}
+ S.persona=per;S.cat='All';render();window.scrollTo({top:$('#grid').offsetTop-120,behavior:'smooth'})};
+$('#clearBtn').onclick=()=>{['#pG','#pA','#pS','#pH','#pW'].forEach(s=>$(s).value='');S.persona=null;$('#pErr').textContent='';render()};
+
+function tryOn(){BRITLTryOn.open()}
+
+let sizer=null;
+function order(k,perIn){const p=find(k);let per=perIn||S.persona;
+ if(!per){$('#persona').hidden=false;$('#pErr').textContent='To order, fill in who it is for (all five fields) and press Suggest for me.';$('#persona').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const age=+per.age,persona=[p.gender+', '+age+' yrs',per.skin+' skin',per.height+' height',{slim:'under 50 kg',regular:'50–65 kg',full:'65–80 kg',plus:'over 80 kg'}[per.build]].join(', ');
+ $('#main').hidden=true;$('.top').hidden=true;const w=$('#orderWrap');w.hidden=false;window.scrollTo({top:0});
+ $('#orderLead').textContent='Your pick: '+p.name+(p.fabric?' ('+[p.fabric,p.colour].filter(Boolean).join(', ')+')':'')+'. Next: measurements, tailor, delivery charges, customizations, payment and your order.'+(p.sample?' This design is a sample; you choose a real approved tailor below.':'');
+ const f=$('#orderFrame');f.onload=()=>{if(f.src.indexOf('embed=1')>0)f.contentWindow.suggestStart({product:p.cat,gender:p.gender,age,fabric:p.fabric,colour:p.colour,shade:p.shade||'mid',file:null,style:p.name,persona})};
+ f.src='/find-stylist.html?embed=1';clearInterval(sizer);sizer=setInterval(()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=Math.max(600,d.documentElement.scrollHeight)+'px'}catch(e){}},300)}
+function back(){clearInterval(sizer);$('#orderWrap').hidden=true;$('#orderFrame').src='about:blank';$('#main').hidden=false;$('.top').hidden=false;window.scrollTo({top:0})}
+$('#orderBack').onclick=back;
+window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const t=e.data&&e.data.t;if(t==='fs-back')back();if(t==='fs-step')window.scrollTo({top:$('#orderWrap').offsetTop-10,behavior:'smooth'});if(t==='fs-done')location.reload()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.try!=null)tryOn();if(b.dataset.order!=null)order(b.dataset.order)});
+
+// vendor-added products from the platform (if the server is reachable)
+(async()=>{try{const r=await fetch('/api/showcase/products',{credentials:'same-origin'});if(r.ok){const rows=await r.json();
+ S.live=rows.map(x=>({key:'l'+x.id,id:x.id,name:x.name,cat:x.category,gender:x.gender,fabric:x.fabric||'',colour:x.colour||'',shade:'mid',price:Number(x.price),vendor:x.business_name||'Partner boutique',city:x.city||'',imageUrl:x.has_image?'/api/showcase/products/'+x.id+'/image':''}))}}catch(e){}
+ render()})();
+render();
+</script></body></html>

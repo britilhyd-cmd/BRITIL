@@ -7,9 +7,15 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
+    disk:
+      name: britl-uploads
+      mountPath: /var/data
+      sizeGB: 5
     envVars:
       - key: NODE_ENV
         value: production
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
       - key: DATABASE_URL
         sync: false
       - key: SESSION_SECRET

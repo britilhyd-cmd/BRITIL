@@ -133,12 +133,30 @@ async function loadAdmin() {
   $('#adminSettingsQuick')?.addEventListener('click', () => root.querySelector('[data-tab="settings"]')?.click());
 }
 async function loadVendor() {
-  const [profile, orders, services, appointments] = await Promise.all([
-    api('/vendor/me'), api('/vendor/orders'), api('/vendor/services'), api('/vendor/appointments')
+  const [profile, orders, services, appointments, products] = await Promise.all([
+    api('/vendor/me'), api('/vendor/orders'), api('/vendor/services'), api('/vendor/appointments'), api('/vendor/products').catch(() => [])
   ]);
   const root = $('#dashContent');
   if (!root) { throw new Error('Customer dashboard container is missing. Please refresh the page or contact BRITL support.'); }
-  const stageOptions = ['accepted','in_progress','ready_for_review','cancelled'];
+  const stageOptions = ['accepted','in_progress','ready_for_review','packed','dispatched','cancelled'];
+  const safeImg = v => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v || '') ? v : '';
+  const money = v => '₹' + Number(v || 0).toLocaleString('en-IN');
+  const chatPolls = {};
+  const orderExtras = o => {
+    const d = o.details || {}, q = d.quote || {}, closed = ['delivered','cancelled'].includes(o.status);
+    const imgs = [['Customer cloth', safeImg(d.clothImage)], ['Reference design', safeImg(d.referenceImage)]].filter(x => x[1])
+      .map(x => '<figure style="margin:0"><img src="' + x[1] + '" alt="' + x[0] + '" style="max-width:150px;max-height:150px;border-radius:8px;border:1px solid #eadfe3"><figcaption class="muted">' + x[0] + '</figcaption></figure>').join('');
+    const qf = (key, label, val) => '<label class="field">' + label + '<input data-q="' + key + '" data-o="' + o.id + '" type="number" min="0" value="' + escapeHtml(val) + '"></label>';
+    return (imgs ? '<div class="row" style="gap:12px;flex-wrap:wrap;margin:10px 0">' + imgs + '</div>' : '') +
+      '<p class="muted"><b>Delivery speed asked:</b> ' + escapeHtml(d.speed || 'standard') + ' &nbsp; <b>Measurement method:</b> ' + escapeHtml(d.measurementHelp || '—') + (d.persona ? '<br><b>Wearer:</b> ' + escapeHtml(d.persona) : '') + (d.suggestedStyle ? '<br><b>Suggested style:</b> ' + escapeHtml(d.suggestedStyle) : '') + '<br><b>Customization asked:</b> ' + escapeHtml(d.customizationNotes || '—') + ' &nbsp; <b>Payment type:</b> ' + escapeHtml(d.paymentPreference || '—') + '<br><b>Instructions:</b> ' + escapeHtml(d.instructions || '—') + '<br><b>Fabric handling:</b> ' + escapeHtml(d.fabricHandover || '—') + (d.handoverNotes ? ' (' + escapeHtml(d.handoverNotes) + ')' : '') + '<br><b>Deliver to:</b> ' + escapeHtml(d.deliveryAddress || '—') + '</p>' +
+      '<div class="notice"><b>Quotation</b>' + (q.total ? ' — shared: ' + money(q.total) + (q.approved ? ' · <b>approved by customer ✓</b>' : ' · awaiting customer approval') : ' — not shared yet') +
+      '<div class="grid">' + qf('amount', 'Stitching (₹)', q.base || '') + qf('fastFee', 'Fast-delivery charge (₹)', q.fast || 0) + qf('customizationFee', 'Customization (₹)', q.custom || 0) + qf('pickupFee', 'Pickup & drop (₹)', q.pickup || 0) + qf('deliveryDays', 'Delivery in (days)', q.deliveryDays || '') + '</div>' +
+      '<button class="btn small" data-save-quote="' + o.id + '"' + (closed ? ' disabled' : '') + '>SHARE QUOTATION</button></div>' +
+      '<div class="notice"><b>Packing video</b> — required before you mark the order packed. Customer watches it on their order page.' +
+      '<label class="field">Choose video (MP4 / WebM / MOV, max 60 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" data-video-file="' + o.id + '"></label><button class="btn small" data-upload-video="' + o.id + '"' + (closed ? ' disabled' : '') + '>UPLOAD PACKING VIDEO</button> <a class="btn alt small" target="_blank" rel="noopener" href="/api/orders/' + o.id + '/packing-video">Watch uploaded video ↗</a></div>' +
+      '<div class="notice"><b>Talk to the customer</b><div class="row" style="gap:8px;margin:8px 0"><button class="btn alt small" data-open-chat="' + o.id + '">OPEN CHAT</button><button class="btn alt small" data-video-call="' + o.id + '">🎥 VIDEO CALL</button>' + (o.customer_phone ? '<a class="btn alt small" href="tel:' + escapeHtml(String(o.customer_phone).replace(/[^\d+]/g, '')) + '">📞 CALL</a>' : '') + '</div>' +
+      '<div data-chat-box="' + o.id + '" class="hidden"><div data-chat-log="' + o.id + '" style="height:160px;overflow:auto;background:#fbf7f9;border:1px solid #eadfe3;border-radius:8px;padding:8px;font-size:12px"></div><div class="row" style="gap:6px;margin-top:6px"><input data-chat-input="' + o.id + '" maxlength="1000" placeholder="Type a message…" style="flex:1;padding:9px;border:1px solid #ddcdd4;border-radius:6px"><button class="btn small" data-chat-send="' + o.id + '">SEND</button></div></div></div>';
+  };
   const orderCards = orders.length ? orders.map(o => {
     const d=o.details||{};
     return '<article class="card"><div class="card-heading"><div><span class="eyebrow">ORDER #'+escapeHtml(o.id)+'</span><h3>'+escapeHtml(o.customer_name)+'</h3><p class="muted">'+escapeHtml(d.category||o.description||'Custom tailoring request')+' · '+escapeHtml(d.gender||'')+'</p></div>'+statusPill(o.status)+'</div>'+
@@ -147,26 +165,102 @@ async function loadVendor() {
     '<p class="muted"><b>Specifications:</b> '+escapeHtml(d.specifications||d.comments||'—')+'</p>'+
     (d.referenceImage?'<p><a target="_blank" rel="noopener" href="'+escapeHtml(d.referenceImage)+'">View customer reference image ↗</a></p>':'')+
     '<div class="grid"><label class="field">Update order stage<select data-order-stage="'+o.id+'">'+stageOptions.map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+s.replaceAll('_',' ')+'</option>').join('')+'</select></label><label class="field">Video / proof link (optional)<input data-order-media="'+o.id+'" type="url" placeholder="https://…"></label></div>'+
-    '<label class="field">Message to customer<input data-order-note="'+o.id+'" placeholder="Progress update, fitting details or collection instructions"></label><button class="btn small" data-save-order="'+o.id+'">SAVE UPDATE</button></article>';
+    '<label class="field">Message to customer<input data-order-note="'+o.id+'" placeholder="Progress update, fitting details or collection instructions"></label><button class="btn small" data-save-order="'+o.id+'">SAVE UPDATE</button>'+orderExtras(o)+'</article>';
   }).join('') : '<div class="empty-state"><strong>No customer orders yet</strong><p class="muted">New tailoring requests will appear here.</p></div>';
   root.innerHTML = '<div class="vendor-summary card"><div><span class="eyebrow">YOUR BUSINESS</span><h2>' + escapeHtml(profile.business_name) + '</h2><p class="muted">' + escapeHtml(profile.business_type) + ' · ' + escapeHtml(profile.city) + '</p></div><div class="vendor-summary-meta"><span>Commission rate</span><strong>' + escapeHtml(profile.commission_rate) + '%</strong></div></div>' +
-    portalNav([['orders','Orders'],['services','Services'],['appointments','Appointments'],['profile','Business profile'],['security','Security']], 'orders') +
+    portalNav([['orders','Orders'],['services','Services'],['products','My products'],['appointments','Appointments'],['profile','Business profile'],['terms','Terms & policies'],['security','Security']], 'orders') +
     '<section data-panel="orders" class="admin-panel"><div class="card"><div class="card-heading"><div><span class="eyebrow">CUSTOMER REQUESTS</span><h3>Order processing</h3></div><span class="count-badge">' + orders.length + ' orders</span></div><p class="muted">Accept requests, update progress, and share a completed-work video link for customer review. Use a secure video link; file upload storage is not enabled yet.</p>'+orderCards+'<p id="orderMessage" class="status" aria-live="polite"></p></div></section>' +
     '<section data-panel="services" class="admin-panel hidden"><div class="card"><div class="card-heading"><div><span class="eyebrow">WHAT YOU OFFER</span><h3>Your services</h3></div></div>' +
     table(services, [['name','Service'],['description','Description'],['price','Price (₹)'],['duration_minutes','Duration (min)'],['active','Visible']]) +
     '<form id="serviceForm" class="settings-form"><h3>Add a service</h3><label class="field">Service name<input name="name" required placeholder="e.g. Custom blouse stitching"></label><label class="field">Description<input name="description" placeholder="Describe your service"></label><label class="field">Price (₹)<input name="price" type="number" min="0" step="1" required></label><label class="field">Duration (minutes)<input name="duration" type="number" min="15" step="15" value="60"></label><button class="btn">ADD SERVICE</button><p id="serviceMessage" class="status" aria-live="polite"></p></form></div></section>' +
+    '<section data-panel="products" class="admin-panel hidden"><div class="card"><span class="eyebrow">YOUR SHOWCASE</span><h3>Products customers see in the Boutique Showcase</h3>' +
+    '<p class="muted">Add your designs with a photo and a starting price. Customers browse them by category and can order them through you.</p>' +
+    '<div class="grid">' + (products.length ? products.map(p => '<div class="card"><b>' + escapeHtml(p.name) + '</b><p class="muted">' + escapeHtml(p.category) + ' · ' + escapeHtml(p.gender) + ' · ₹' + escapeHtml(p.price) + (p.has_image ? '' : ' · no photo') + '</p><button class="btn small" type="button" data-del-product="' + escapeHtml(p.id) + '">REMOVE</button></div>').join('') : '<p class="muted">No products yet. Add your first design below.</p>') + '</div>' +
+    '<form id="productForm" class="settings-form"><h3>Add a product</h3><label class="field">Product name<input name="name" required maxlength="90" placeholder="e.g. Anarkali salwar suit"></label>' +
+    '<label class="field">Category<select name="category" required><option>Blouse</option><option>Saree &amp; ethnic wear</option><option>Lehenga</option><option>Kurta / salwar</option><option>Shirt / trousers</option><option>Suit / sherwani</option><option>Dress / western</option><option>Kidswear</option></select></label>' +
+    '<label class="field">For<select name="gender" required><option>Women</option><option>Men</option><option>Girls</option><option>Boys</option></select></label>' +
+    '<label class="field">Fabric<input name="fabric" maxlength="40" placeholder="e.g. Silk"></label><label class="field">Colour<input name="colour" maxlength="30" placeholder="e.g. Maroon"></label>' +
+    '<label class="field">Starting price (₹)<input name="price" type="number" min="1" step="1" required></label><label class="field">Description<input name="description" maxlength="400" placeholder="Short description"></label>' +
+    '<label class="field">Product photo<input name="photo" type="file" accept="image/*"></label><button class="btn">ADD PRODUCT</button><p class="status" id="productMessage"></p></form></div></section>' +
+'<section data-panel="terms" class="admin-panel hidden"><div class="card"><span class="eyebrow">YOUR TERMS</span><h3>Vendor terms in brief</h3><div class="terms-list">' +
+    '<p><b>You set your prices and delivery dates.</b> The delivery date you quote is yours. BRITL does not set, change or interfere in dates.</p>' +
+    '<p><b>Free alteration for 10 days.</b> Alter garments free within 10 days of the customer receiving them. After 10 days you may charge.</p>' +
+    '<p><b>Approved quotations are binding.</b> You cannot change an approved total without the customer approving it again.</p>' +
+    '<p><b>Packing video.</b> Upload it on the platform before dispatch. Dispatch only after the customer confirms, or it auto-confirms after 3 days.</p>' +
+    '<p><b>No platform fee to customers.</b> Your commission rate is shown at the top of your portal.</p>' +
+    '<p><b>Customer data.</b> Use customer details only to complete their order.</p>' +
+    '<p><b>Suspension.</b> False information, repeated missed dates or misuse of customer data can lead to suspension.</p>' +
+    '</div><p><a class="btn" href="/policies.html#vendor-terms" target="_blank" rel="noopener">READ THE FULL VENDOR TERMS</a></p></div></section>' +
     '<section data-panel="appointments" class="admin-panel hidden"><div class="card"><span class="eyebrow">YOUR CALENDAR</span><h3>Appointment requests</h3>' +
     table(appointments, [['customer_name','Customer'],['scheduled_at','Date & time'],['note','Notes'],['status','Status']]) + '</div></section>' +
-    '<section data-panel="profile" class="admin-panel hidden"><div class="card"><span class="eyebrow">PARTNER PROFILE</span><h3>' + escapeHtml(profile.business_name) + '</h3><p><b>Category:</b> ' + escapeHtml(profile.business_type) + '</p><p><b>City:</b> ' + escapeHtml(profile.city) + '</p><p><b>About:</b> ' + escapeHtml(profile.description || 'Business profile') + '</p><p><b>Account status:</b> ' + statusPill('Active') + '</p></div></section><section data-panel="security" class="admin-panel hidden"><div class="card"><span class="eyebrow">ACCOUNT SECURITY</span><h3>Change your password</h3><p class="muted">Use your current password to set a new password. No email or OTP is needed.</p><form id="vendorPasswordForm" class="settings-form"><label class="field">Current password<input name="currentPassword" type="password" required autocomplete="current-password"></label><label class="field">New password (minimum 8 characters)<input name="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">CHANGE PASSWORD</button><p id="vendorPasswordMsg" class="status"></p></form></div></section>';
+    '<section data-panel="profile" class="admin-panel hidden"><div class="card"><span class="eyebrow">PARTNER PROFILE</span><h3>' + escapeHtml(profile.business_name) + '</h3><p><b>Category:</b> ' + escapeHtml(profile.business_type) + '</p><p><b>City:</b> ' + escapeHtml(profile.city) + '</p><form id="pinForm" class="settings-form"><label class="field">PIN codes you serve (comma separated, 6 digits each)<textarea name="pincodes" placeholder="500001, 500002, 500003">' + escapeHtml(profile.service_pincodes || '') + '</textarea></label><button class="btn">SAVE PIN CODES</button><p class="status" id="pinMsg"></p></form><p><b>About:</b> ' + escapeHtml(profile.description || 'Business profile') + '</p><p><b>Account status:</b> ' + statusPill('Active') + '</p></div></section><section data-panel="security" class="admin-panel hidden"><div class="card"><span class="eyebrow">ACCOUNT SECURITY</span><h3>Change your password</h3><p class="muted">Use your current password to set a new password. No email or OTP is needed.</p><form id="vendorPasswordForm" class="settings-form"><label class="field">Current password<input name="currentPassword" type="password" required autocomplete="current-password"></label><label class="field">New password (minimum 8 characters)<input name="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input name="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">CHANGE PASSWORD</button><p id="vendorPasswordMsg" class="status"></p></form></div></section>';
   activateTabs(root);
   root.querySelector('#vendorPasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;try{const r=await api('/vendor/change-password',{method:'POST',body:JSON.stringify(formValues(form))});message('#vendorPasswordMsg',r.message);if(form&&typeof form.reset==='function')form.reset();}catch(err){message('#vendorPasswordMsg',err.message,true);}});
+  const shrink = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { const m = 640, k = Math.min(1, m / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .72)); }; i.onerror = () => no(new Error('Could not read that photo')); i.src = u; });
+  root.querySelector('#productForm')?.addEventListener('submit', async event => {
+    event.preventDefault(); const form = event.currentTarget, v = formValues(form), f = form.photo.files[0];
+    try { const body = { name: v.name, category: v.category, gender: v.gender, fabric: v.fabric, colour: v.colour, price: v.price, description: v.description, image: f ? await shrink(f) : '' };
+      await api('/vendor/products', { method: 'POST', body: JSON.stringify(body) }); await loadVendor(); root.querySelector('[data-tab="products"]')?.click(); }
+    catch (err) { message('#productMessage', err.message, true); }
+  });
+  root.querySelectorAll('[data-del-product]').forEach(b => b.addEventListener('click', async () => { if (!confirm('Remove this product from the showcase?')) return; try { await api('/vendor/products/' + b.dataset.delProduct, { method: 'DELETE' }); await loadVendor(); root.querySelector('[data-tab="products"]')?.click(); } catch (err) { alert(err.message); } }));
+  root.querySelector('#pinForm')?.addEventListener('submit', async e => { e.preventDefault(); const m = root.querySelector('#pinMsg'); try { const r = await api('/vendor/service-areas', {method:'PATCH', body: JSON.stringify({pincodes: e.currentTarget.pincodes.value})}); m.textContent = 'Saved: ' + (r.pincodes || 'serving all PIN codes'); } catch (err) { m.textContent = err.message; } });
   root.querySelector('#serviceForm')?.addEventListener('submit', async event => {
     event.preventDefault();
     try { await api('/vendor/services', {method:'POST',body:JSON.stringify(formValues(event.currentTarget))}); message('#serviceMessage','Service added successfully.'); await loadVendor(); root.querySelector('[data-tab="services"]')?.click(); }
     catch (error) { message('#serviceMessage',error.message,true); }
   });
+  async function loadChat(id, reset) {
+    const log = root.querySelector('[data-chat-log="' + id + '"]'); if (!log) return;
+    if (reset) { log.innerHTML = ''; log.dataset.last = '0'; }
+    try {
+      const rows = await api('/orders/' + id + '/messages?after=' + (log.dataset.last || 0));
+      rows.forEach(m => {
+        log.dataset.last = Math.max(Number(log.dataset.last || 0), Number(m.id));
+        const d = document.createElement('div');
+        d.style.cssText = 'margin:4px 0;padding:6px 9px;border-radius:8px;max-width:85%;' + (m.sender_role === 'vendor' ? 'background:#5a1834;color:#fff;margin-left:auto' : 'background:#fff;border:1px solid #eadfe3');
+        d.textContent = (m.sender_role === 'vendor' ? '' : m.sender_name + ': ') + m.body;
+        log.appendChild(d);
+      });
+      if (rows.length) log.scrollTop = log.scrollHeight;
+    } catch (e) { clearInterval(chatPolls[id]); }
+  }
   root.onclick = async event => {
-    const button = event.target.closest('[data-save-order]');
+    const t = event.target;
+    const sq = t.closest('[data-save-quote]');
+    if (sq) {
+      const id = sq.dataset.saveQuote, v = k => root.querySelector('[data-q="' + k + '"][data-o="' + id + '"]')?.value || '';
+      sq.disabled = true;
+      try {
+        await api('/vendor/orders/' + encodeURIComponent(id) + '/quote', { method: 'PATCH', body: JSON.stringify({ amount: v('amount'), fastFee: v('fastFee'), customizationFee: v('customizationFee'), pickupFee: v('pickupFee'), deliveryDays: v('deliveryDays') }) });
+        await loadVendor(); root.querySelector('[data-tab="orders"]')?.click(); message('#orderMessage', 'Quotation shared for order #' + id + '.');
+      } catch (error) { message('#orderMessage', error.message, true); sq.disabled = false; }
+      return;
+    }
+    const up = t.closest('[data-upload-video]');
+    if (up) {
+      const id = up.dataset.uploadVideo, file = root.querySelector('[data-video-file="' + id + '"]')?.files[0];
+      if (!file) { message('#orderMessage', 'Choose a video file first.', true); return; }
+      if (file.size > 60 * 1024 * 1024) { message('#orderMessage', 'Video is larger than 60 MB. Please trim or compress it.', true); return; }
+      up.disabled = true; up.textContent = 'UPLOADING…';
+      try {
+        const r = await fetch('/api/vendor/orders/' + encodeURIComponent(id) + '/packing-video', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': file.type }, body: file });
+        const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error || 'Upload failed');
+        await loadVendor(); root.querySelector('[data-tab="orders"]')?.click(); message('#orderMessage', 'Packing video uploaded for order #' + id + '. You can now mark it packed.');
+      } catch (error) { message('#orderMessage', error.message, true); up.disabled = false; up.textContent = 'UPLOAD PACKING VIDEO'; }
+      return;
+    }
+    const oc = t.closest('[data-open-chat]');
+    if (oc) { const id = oc.dataset.openChat; root.querySelector('[data-chat-box="' + id + '"]')?.classList.remove('hidden'); await loadChat(id, true); clearInterval(chatPolls[id]); chatPolls[id] = setInterval(() => loadChat(id, false), 5000); return; }
+    const cs = t.closest('[data-chat-send]');
+    if (cs) {
+      const id = cs.dataset.chatSend, input = root.querySelector('[data-chat-input="' + id + '"]'), body = input.value.trim(); if (!body) return; input.value = '';
+      try { await api('/orders/' + id + '/messages', { method: 'POST', body: JSON.stringify({ body }) }); await loadChat(id, false); } catch (error) { message('#orderMessage', error.message, true); }
+      return;
+    }
+    const vc = t.closest('[data-video-call]');
+    if (vc) { try { const c = await api('/orders/' + vc.dataset.videoCall + '/call'); window.open(c.videoUrl, '_blank', 'noopener'); } catch (error) { message('#orderMessage', error.message, true); } return; }
+    const button = t.closest('[data-save-order]');
     if (!button) return;
     const id=button.dataset.saveOrder, status=root.querySelector('[data-order-stage="'+id+'"]')?.value;
     const note=root.querySelector('[data-order-note="'+id+'"]')?.value||'';
@@ -195,11 +289,21 @@ async function loadCustomer() {
   }).join('');
   const vendorOptions=vendors.map(v=>'<option value="'+escapeHtml(v.id)+'">'+escapeHtml(v.business_name)+' · '+escapeHtml(v.business_type)+' · '+escapeHtml(v.city)+' · '+(Number(v.rating)>0?'★ '+escapeHtml(v.rating)+' ('+escapeHtml(v.review_count)+' reviews)':'New partner / no reviews yet')+'</option>').join('');
   root.innerHTML='<div class="metric-grid">'+metric('Approved tailors',vendors.length,'Partners available to select')+metric('My orders',orders.length,'Your submitted requests')+metric('In progress',orders.filter(o=>!['delivered','cancelled'].includes(o.status)).length,'Orders being processed')+'</div>'+
-  portalNav([['neworder','Create an order'],['myorders','My orders'],['partners','Tailors']], 'neworder')+
+  portalNav([['neworder','Create an order'],['myorders','My orders'],['partners','Tailors'],['terms','Terms & policies']], 'neworder')+
   '<section data-panel="neworder" class="admin-panel"><div class="card"><span class="eyebrow">15-STEP CUSTOMER JOURNEY</span><h3>Product selection & tailoring request</h3><p class="muted">Complete the steps below. Your order will be sent to the one tailor you select. Images are resized in your browser before being included with the order request.</p>'+
   '<div class="progress" id="customerProgress" style="display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:20px 0"><span></span>'.repeat(0)+'</div><div id="customerStepLabel" class="muted">Step 1 of 15</div><form id="customerOrderForm"><div id="customerStepBody"></div><div class="row" style="justify-content:space-between;margin-top:20px"><button type="button" class="btn alt" id="customerBack" disabled>BACK</button><button type="button" class="btn" id="customerNext">CONTINUE</button></div><p id="customerOrderMsg" class="status"></p></form></div></section>'+
   '<section data-panel="myorders" class="admin-panel hidden"><div class="card"><span class="eyebrow">TRACKING & CONFIRMATION</span><h3>My orders</h3>'+(orderRows||'<div class="empty-state"><strong>No orders yet</strong><p class="muted">Create your first tailoring request to see order tracking here.</p></div>')+'</div></section>'+
-  '<section data-panel="partners" class="admin-panel hidden"><div class="card"><span class="eyebrow">APPROVED PARTNERS</span><h3>Tailor directory</h3>'+table(vendors,[['business_name','Business'],['business_type','Category'],['city','City'],['rating','Rating'],['review_count','Reviews']])+'</div></section>';
+  '<section data-panel="partners" class="admin-panel hidden"><div class="card"><span class="eyebrow">APPROVED PARTNERS</span><h3>Tailor directory</h3>'+table(vendors,[['business_name','Business'],['business_type','Category'],['city','City'],['rating','Rating'],['review_count','Reviews']])+'</div></section>'+
+  '<section data-panel="terms" class="admin-panel hidden"><div class="card"><span class="eyebrow">YOUR TERMS</span><h3>Customer terms in brief</h3>'+
+  '<div class="terms-list">'+
+  '<p><b>Zero platform charges.</b> BRITL charges customers no platform fee. You pay only the tailor&#39;s approved quotation.</p>'+
+  '<p><b>Delivery dates are set by the tailor.</b> The delivery date is fixed by your tailor in the quotation. BRITL does not set, change or interfere in dates.</p>'+
+  '<p><b>Free alteration for 10 days.</b> The tailor alters your garment free within 10 days of you receiving it. After 10 days, alteration charges apply.</p>'+
+  '<p><b>Payment guarantee.</b> You see the full quotation first. The total you approve cannot be changed by the tailor without your fresh approval, and you confirm the packing video before dispatch (it is confirmed automatically if you do not respond in 3 days).</p>'+
+  '<p><b>Orders and cancellation.</b> You can cancel before you approve the quotation at no cost. After approval, ask through the order chat; once stitching has started, cancellation depends on the work already done.</p>'+
+  '<p><b>Refunds.</b> Refunds apply if an order is cancelled before work starts, the tailor cancels, or the garment is not made as agreed and cannot be corrected. Refunds go back by the payment type you used.</p>'+
+  '<p><b>Your profile and preferences.</b> Your name, mobile number, address, PIN code, measurements and order choices are used only to place and deliver your orders and are shared with the tailor you choose.</p>'+
+  '</div><p><a class="btn" href="/policies.html" target="_blank" rel="noopener">READ THE FULL POLICIES</a></p></div></section>';
   activateTabs(root);
   const steps=[
   {title:'Product selection',html:'<h3>How would you like to start?</h3><div class="choices"><label class="choice"><input type="radio" name="source" value="Upload picture" required> <strong>Upload picture</strong><small>Reference fabric, outfit or design.</small></label><label class="choice"><input type="radio" name="source" value="Regular product"> <strong>Regular product</strong><small>Choose a garment category.</small></label></div><label class="field">Reference picture<input type="file" name="referenceFile" id="referenceFile" accept="image/*"></label><img id="customerImagePreview" class="preview" alt="Reference preview"><p class="muted">Only upload an image you are comfortable sharing with the selected tailor.</p>'},
